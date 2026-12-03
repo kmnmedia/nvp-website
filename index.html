@@ -11,67 +11,38 @@
 html{font-size:16px}
 body{background:#FAF8F4;font-family:'Urbanist',sans-serif;color:#101C2C;min-height:100vh;display:flex;flex-direction:column}
 
-header{
-  border-bottom:1px solid #E3DDD3;
-  padding:24px 48px;
-  display:flex;align-items:center;justify-content:space-between;
-}
+header{border-bottom:1px solid #E3DDD3;padding:24px 48px;display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:14px}
 .logo img{height:36px;width:auto;mix-blend-mode:multiply}
 .logo-text{font-size:13px;color:#667080;font-weight:500;letter-spacing:.02em}
-.badge{
-  font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  padding:5px 12px;border-radius:2px;
-  background:#255279;color:#fff;
-}
+.badge{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;background:#255279;color:#fff}
 
 main{flex:1;padding:60px 48px}
-.page-title{
-  font-family:'Anton',sans-serif;font-size:clamp(32px,4vw,52px);
-  letter-spacing:-.01em;line-height:.95;color:#101C2C;margin-bottom:8px;
-}
-.page-sub{font-size:15px;color:#667080;margin-bottom:52px;font-weight:400}
+.page-title{font-family:'Anton',sans-serif;font-size:clamp(32px,4vw,52px);letter-spacing:-.01em;line-height:.95;color:#101C2C;margin-bottom:8px}
+.page-sub{font-size:15px;color:#667080;margin-bottom:52px}
 
 .versions{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 
 .v-card{
-  background:#fff;border:1px solid #E3DDD3;border-radius:3px;
-  overflow:hidden;text-decoration:none;color:inherit;
-  display:flex;flex-direction:column;
-  transition:box-shadow .2s,transform .2s;
-  position:relative;
+  background:#fff;border:1px solid #E3DDD3;overflow:hidden;
+  text-decoration:none;color:inherit;display:flex;flex-direction:column;
+  transition:box-shadow .2s,transform .2s;position:relative;
 }
-.v-card:hover{box-shadow:0 4px 24px rgba(16,28,44,.1);transform:translateY(-2px)}
-.v-card.latest{border-color:#255279}
-.v-card.latest::before{
-  content:'LATEST';
-  position:absolute;top:12px;right:12px;
+.v-card:hover{box-shadow:0 4px 20px rgba(16,28,44,.09);transform:translateY(-2px)}
+.v-card.new{border-color:#255279}
+.v-card.new::before{
+  content:'NEW';position:absolute;top:12px;right:12px;
   font-size:9px;font-weight:700;letter-spacing:.18em;
-  background:#255279;color:#fff;padding:3px 8px;border-radius:2px;
+  background:#255279;color:#fff;padding:3px 8px;
 }
 
-.v-preview{
-  width:100%;height:160px;background:#F0EAE0;
-  display:flex;align-items:center;justify-content:center;
-  border-bottom:1px solid #E3DDD3;overflow:hidden;
-}
-.v-preview iframe{
-  width:200%;height:200%;
-  transform:scale(.5);transform-origin:0 0;
-  pointer-events:none;border:none;
-}
-
-.v-body{padding:22px 24px;flex:1;display:flex;flex-direction:column;gap:8px}
-.v-version{
-  font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  color:#8B5E3C;
-}
+.v-body{padding:24px 24px 28px;display:flex;flex-direction:column;gap:7px}
+.v-version{font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8B5E3C}
 .v-name{font-size:17px;font-weight:700;color:#101C2C;letter-spacing:-.01em;line-height:1.2}
 .v-desc{font-size:13px;color:#667080;line-height:1.55;flex:1}
 .v-cta{
-  display:inline-flex;align-items:center;gap:0;margin-top:8px;
-  font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:#255279;
+  display:inline-flex;align-items:center;gap:0;margin-top:10px;
+  font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#255279;
 }
 .v-cta-arr{
   width:24px;height:24px;border:1px solid #E3DDD3;margin-left:8px;
@@ -80,11 +51,7 @@ main{flex:1;padding:60px 48px}
 }
 .v-card:hover .v-cta-arr{background:#255279;border-color:#255279;color:#fff;transform:translateX(3px)}
 
-footer{
-  border-top:1px solid #E3DDD3;padding:20px 48px;
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:12px;color:#667080;
-}
+footer{border-top:1px solid #E3DDD3;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#667080}
 footer a{color:#8B5E3C;text-decoration:none}
 </style>
 </head>
@@ -93,23 +60,32 @@ footer a{color:#8B5E3C;text-decoration:none}
 <header>
   <div class="logo">
     <img src="public/nvp-logo.jpeg" alt="NVP Associates">
-    <span class="logo-text">NVP Associates — Design Previews</span>
+    <span class="logo-text">NVP Associates - Design Previews</span>
   </div>
   <span class="badge">Client Preview</span>
 </header>
 
 <main>
   <h1 class="page-title">WEBSITE<br>PREVIEWS</h1>
-  <p class="page-sub">Select a version to view the full design. All versions are for review only.</p>
+  <p class="page-sub">Select a version to review the full design. All versions are for feedback only.</p>
 
   <div class="versions">
 
-    <a href="PREVIEW-V6.html" class="v-card latest">
+    <a href="PREVIEW-V7.html" class="v-card new">
       <div class="v-body">
-        <div class="v-version">Version 6 — Recommended</div>
+        <div class="v-version">Version 7 - Recommended</div>
+        <div class="v-name">Editorial Minimal<br>Premium Design</div>
+        <div class="v-desc">Bold typographic hero with outline-stroke headline, founder photo, asymmetric team layout, animated practice area index, copper-gold CTA band. Clean, professional, modern.</div>
+        <div class="v-cta">Open Preview <span class="v-cta-arr">&#8594;</span></div>
+      </div>
+    </a>
+
+    <a href="PREVIEW-V6.html" class="v-card">
+      <div class="v-body">
+        <div class="v-version">Version 6</div>
         <div class="v-name">V3 Colour Palette<br>+ Real Content</div>
-        <div class="v-desc">Ivory/Midnight/Navy #255279 palette. All real data — actual practice areas, partner bios, founder photo, office addresses. Consultation form in hero.</div>
-        <div class="v-cta">Open Preview <span class="v-cta-arr">→</span></div>
+        <div class="v-desc">Ivory/Midnight/Navy palette. All real data - actual practice areas, partner bios, founder photo, office addresses. Consultation form in hero.</div>
+        <div class="v-cta">Open Preview <span class="v-cta-arr">&#8594;</span></div>
       </div>
     </a>
 
@@ -117,8 +93,8 @@ footer a{color:#8B5E3C;text-decoration:none}
       <div class="v-body">
         <div class="v-version">Version 5</div>
         <div class="v-name">Service Cards<br>+ Consultation Form</div>
-        <div class="v-desc">2×2 service card grid, inline consultation form in hero with floating labels. Dark navy (#0E1A27) palette with copper accents. Scroll reveal animations.</div>
-        <div class="v-cta">Open Preview <span class="v-cta-arr">→</span></div>
+        <div class="v-desc">2x2 service card grid, inline consultation form in hero. Dark navy palette with copper accents. Scroll reveal animations.</div>
+        <div class="v-cta">Open Preview <span class="v-cta-arr">&#8594;</span></div>
       </div>
     </a>
 
@@ -127,7 +103,7 @@ footer a{color:#8B5E3C;text-decoration:none}
         <div class="v-version">Version 4</div>
         <div class="v-name">Editorial Table<br>Layout</div>
         <div class="v-desc">Minimal editorial style. Practice areas as a clean table, two-column about section with pull quotes. Very stripped-back typography.</div>
-        <div class="v-cta">Open Preview <span class="v-cta-arr">→</span></div>
+        <div class="v-cta">Open Preview <span class="v-cta-arr">&#8594;</span></div>
       </div>
     </a>
 
@@ -135,17 +111,17 @@ footer a{color:#8B5E3C;text-decoration:none}
       <div class="v-body">
         <div class="v-version">Version 3</div>
         <div class="v-name">Full-Width Hero<br>+ Marquee Strip</div>
-        <div class="v-desc">Large typographic hero spanning full width, animated marquee expertise strip, practice areas as a hover-row table, stacked stat cards.</div>
-        <div class="v-cta">Open Preview <span class="v-cta-arr">→</span></div>
+        <div class="v-desc">Large typographic hero, animated marquee expertise strip, practice areas as a hover-row table, stacked stat cards.</div>
+        <div class="v-cta">Open Preview <span class="v-cta-arr">&#8594;</span></div>
       </div>
     </a>
 
     <a href="PREVIEW.html" class="v-card">
       <div class="v-body">
-        <div class="v-version">Version 1 — Original</div>
+        <div class="v-version">Version 1 - Original</div>
         <div class="v-name">Classic Split Hero<br>+ Card Grid</div>
         <div class="v-desc">Traditional two-column hero with image, cream/navy/copper palette. Practice area card grid with featured navy card, numbered approach steps.</div>
-        <div class="v-cta">Open Preview <span class="v-cta-arr">→</span></div>
+        <div class="v-cta">Open Preview <span class="v-cta-arr">&#8594;</span></div>
       </div>
     </a>
 
@@ -153,7 +129,7 @@ footer a{color:#8B5E3C;text-decoration:none}
 </main>
 
 <footer>
-  <span>NVP Associates — Advocates &amp; Legal Consultants</span>
+  <span>NVP Associates - Advocates &amp; Legal Consultants</span>
   <a href="mailto:contactus@nvpassociates.in">contactus@nvpassociates.in</a>
 </footer>
 
