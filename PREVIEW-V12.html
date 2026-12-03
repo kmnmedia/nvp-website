@@ -640,6 +640,90 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
     scroll-behavior:auto!important;
   }
 }
+
+/* ── HERO VIDEO ────────────────────────────────────────── */
+.hero{position:relative;min-height:100dvh;padding-top:72px;display:flex;flex-direction:column;overflow:hidden!important}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-bg video{width:100%;height:100%;object-fit:cover;display:block}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(14,26,39,.9) 0%,rgba(14,26,39,.75) 55%,rgba(14,26,39,.5) 100%)}
+.hero-body{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1fr 400px;align-items:center;max-width:1300px;width:100%;margin:0 auto;padding:60px 80px;gap:48px}
+.hero-eyebrow{font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,244,239,.5);display:flex;align-items:center;gap:12px;margin-bottom:24px;opacity:0;transform:translateY(10px);transition:opacity .6s .1s var(--ease-out),transform .6s .1s var(--ease-out)}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--cu)}
+.hero-eyebrow.in{opacity:1;transform:none}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5.2vw,80px);font-weight:600;line-height:1.05;letter-spacing:-.01em;color:#F7F4EF;text-wrap:balance;margin-bottom:20px;opacity:0;transform:translateY(16px);transition:opacity .8s .2s var(--ease-out),transform .8s .2s var(--ease-out)}
+.hero-h1.in{opacity:1;transform:none}
+.hero-h1 em{font-style:italic;color:rgba(227,205,187,.9)}
+.hero-sub{font-family:'Jost',sans-serif;font-size:16px;font-weight:400;line-height:1.65;color:rgba(247,244,239,.65);max-width:44ch;text-wrap:pretty;margin-bottom:28px;opacity:0;transform:translateY(12px);transition:opacity .7s .35s var(--ease-out),transform .7s .35s var(--ease-out)}
+.hero-sub.in{opacity:1;transform:none}
+.hero-ctas{display:flex;align-items:center;gap:20px;flex-wrap:wrap;opacity:0;transition:opacity .6s .5s var(--ease-out)}
+.hero-ctas.in{opacity:1}
+.btn-lt{font-family:'Jost',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--cr);color:var(--nk);height:48px;padding:0 32px;display:inline-flex;align-items:center;transition:background .2s ease,color .2s ease,transform .15s ease}
+.btn-lt:hover{background:var(--cu);color:var(--cr)}
+.btn-lt:active{transform:scale(.97)}
+.btn-outline{font-family:'Jost',sans-serif;font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(247,244,239,.7);border:1px solid rgba(247,244,239,.25);height:48px;padding:0 28px;display:inline-flex;align-items:center;transition:border-color .2s ease,color .2s ease}
+.btn-outline:hover{border-color:var(--cu);color:var(--cr)}
+.hero-stats-bar{position:relative;z-index:2;border-top:1px solid rgba(247,244,239,.1);display:flex;opacity:0;transition:opacity .6s .7s var(--ease-out)}
+.hero-stats-bar.in{opacity:1}
+.hstat{flex:1;padding:22px 40px;border-right:1px solid rgba(247,244,239,.08)}
+.hstat:last-child{border-right:none}
+.hstat-n{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1;color:#F7F4EF}
+.hstat-l{font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,244,239,.3);margin-top:4px}
+.hero-cta-card{background:rgba(247,244,239,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:36px 32px;opacity:0;transform:translateY(20px);transition:opacity .7s .4s var(--ease-out),transform .7s .4s var(--ease-out)}
+.hero-cta-card.in{opacity:1;transform:none}
+.hcard-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.2;color:var(--nk);margin-bottom:4px}
+.hcard-sub{font-family:'Jost',sans-serif;font-size:11.5px;color:var(--mu);margin-bottom:24px;letter-spacing:.02em}
+.hcard-field{margin-bottom:18px}
+.hcard-label{display:block;font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+.hcard-input,.hcard-select{display:block;width:100%;background:transparent;border:none;border-bottom:1.5px solid rgba(35,31,32,.15);font-family:'Jost',sans-serif;font-size:15px;color:var(--ink);padding:8px 0;outline:none;transition:border-color .2s ease;-webkit-appearance:none;appearance:none}
+.hcard-input::placeholder{color:rgba(35,31,32,.3)}
+.hcard-input:focus,.hcard-select:focus{border-bottom-color:var(--nv)}
+.hcard-btn{width:100%;margin-top:20px;font-family:'Jost',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--nk);color:var(--cr);height:48px;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s ease,transform .15s ease;cursor:pointer;border:none}
+.hcard-btn:hover{background:var(--cu)}
+.hcard-disc{font-family:'Jost',sans-serif;font-size:10px;color:rgba(35,31,32,.35);margin-top:12px;line-height:1.6}
+
+/* ── TRUST STRIP ───────────────────────────────────────── */
+.trust{background:var(--nk);overflow:hidden;border-top:1px solid rgba(247,244,239,.06)}
+.trust-track{display:flex;white-space:nowrap;width:max-content;animation:trustScroll 55s linear infinite}
+.trust-track:hover{animation-play-state:paused}
+.trust-item{font-family:'Jost',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,244,239,.28);padding:16px 24px;display:inline-block}
+.trust-sep{color:rgba(247,244,239,.12);padding:16px 0;display:inline-block;font-size:10px}
+.trust-item.cu{color:var(--cu);font-weight:600}
+@keyframes trustScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── PRACTICE CARDS ────────────────────────────────────── */
+.prac-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(35,31,32,.1)}
+.prac-card{background:#fff;padding:32px 28px;transition:background .22s ease;display:block;text-decoration:none;color:inherit}
+.prac-card:hover{background:var(--nk)}
+.prac-card-num{font-family:'Jost',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cu);margin-bottom:14px}
+.prac-card-name{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,26px);font-weight:600;letter-spacing:-.01em;line-height:1.1;color:var(--ink);margin-bottom:10px;transition:color .22s ease}
+.prac-card:hover .prac-card-name{color:#F7F4EF}
+.prac-card-desc{font-family:'Jost',sans-serif;font-size:13px;font-weight:400;line-height:1.65;color:var(--mu);transition:color .22s ease}
+.prac-card:hover .prac-card-desc{color:rgba(247,244,239,.45)}
+.prac-card-arr{margin-top:18px;font-size:16px;color:var(--cu);opacity:0;transform:translateX(-6px);transition:opacity .22s ease,transform .22s var(--ease-out)}
+.prac-card:hover .prac-card-arr{opacity:1;transform:translateX(0)}
+
+/* ── TESTIMONIALS ──────────────────────────────────────── */
+.testimonials{background:#EDEAE4;padding-block:100px}
+.test-h{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,4.5vw,66px);font-weight:600;line-height:1.0;letter-spacing:-.01em;color:var(--ink);margin-bottom:12px;text-wrap:balance}
+.test-h em{font-style:italic;color:var(--cu)}
+.test-sub{font-family:'Jost',sans-serif;font-size:15px;color:var(--mu);max-width:40ch;line-height:1.65;margin-bottom:52px}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(35,31,32,.1)}
+.test-card{background:#EDEAE4;padding:40px 36px;display:flex;flex-direction:column}
+.test-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(17px,1.8vw,22px);font-weight:500;font-style:italic;line-height:1.5;color:var(--ink);flex:1;margin-bottom:28px;text-wrap:pretty}
+.test-quote::before{content:'“';color:var(--cu);font-size:1.3em;line-height:0;vertical-align:-.18em;margin-right:1px}
+.test-rule{width:28px;height:1.5px;background:var(--cu);margin-bottom:14px}
+.test-attr{font-family:'Jost',sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.test-role{font-family:'Jost',sans-serif;font-size:12px;color:var(--mu);margin-top:4px}
+
+/* ── FOOTER LOGO FIX ───────────────────────────────────── */
+.f-logo{height:30px!important;mix-blend-mode:screen!important;opacity:.85!important;filter:none!important}
+
+/* ── RESPONSIVE ────────────────────────────────────────── */
+@media(max-width:1200px){.hero-body{padding:48px;grid-template-columns:1fr 360px}.prac-cards{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.hero-body{grid-template-columns:1fr;padding:36px 24px 32px}.hero-cta-card{display:none}.hstat{padding:18px 24px}.prac-cards{grid-template-columns:repeat(2,1fr)}.test-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.prac-cards{grid-template-columns:1fr}.hero-stats-bar{flex-wrap:wrap}.hstat{flex:1 1 50%;border-right:none;border-bottom:1px solid rgba(247,244,239,.08)}}
+@media(prefers-reduced-motion:reduce){.trust-track{animation:none}}
+
 </style>
 </head>
 <body>
@@ -674,35 +758,50 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <div class="hero-l">
-    <div class="hero-eyebrow" id="hEy">New Delhi &middot; Gurgaon &middot; Chandigarh</div>
-    <h1 class="hero-h1" id="hH1">
-      Advising on India's<br>
-      most <em>complex</em><br>
-      transactions.
-    </h1>
-    <p class="hero-sub" id="hSub">NVP Associates is a full-service corporate law firm. Twelve practice areas. Eleven states. One principle: your interests, uncompromised.</p>
-    <div class="hero-ctas" id="hCta">
-      <a href="#contact" class="btn-dk">Schedule a Consultation</a>
-      <a href="#practice" class="btn-ghost">Our Expertise</a>
+  <div class="hero-bg">
+    <video autoplay muted loop playsinline aria-hidden="true">
+      <source src="https://assets.mixkit.co/videos/49845/49845-720.mp4" type="video/mp4"/>
+    </video>
+  </div>
+  <div class="hero-body">
+    <div class="hero-l">
+      <div class="hero-eyebrow" id="hEy">New Delhi &middot; Gurgaon &middot; Chandigarh</div>
+      <h1 class="hero-h1" id="hH1">Advising on<br>India's most <em>complex</em><br>transactions.</h1>
+      <p class="hero-sub" id="hSub">NVP Associates is a full-service corporate law firm. Twelve practice areas. Eleven states. One principle: your interests, uncompromised.</p>
+      <div class="hero-ctas" id="hCta">
+        <a href="#contact" class="btn-lt">Schedule a Consultation</a>
+        <a href="#practice" class="btn-outline">Our Expertise</a>
+      </div>
     </div>
-    <div class="hero-stats" id="hStat">
-      <div class="hstat">
-        <div class="hstat-n">12</div>
-        <div class="hstat-l">Practice Areas</div>
-      </div>
-      <div class="hstat">
-        <div class="hstat-n">11</div>
-        <div class="hstat-l">States</div>
-      </div>
-      <div class="hstat">
-        <div class="hstat-n">2014</div>
-        <div class="hstat-l">Founded</div>
-      </div>
+    <div class="hero-cta-card" id="hCard">
+      <div class="hcard-title">Quick Consultation</div>
+      <div class="hcard-sub">We respond within one business day</div>
+      <form id="heroForm" novalidate>
+        <div class="hcard-field">
+          <label class="hcard-label" for="hf-name">Your Name</label>
+          <input class="hcard-input" type="text" id="hf-name" placeholder="Full name" autocomplete="name"/>
+        </div>
+        <div class="hcard-field">
+          <label class="hcard-label" for="hf-phone">Contact Number</label>
+          <input class="hcard-input" type="tel" id="hf-phone" placeholder="+91 00000 00000" autocomplete="tel"/>
+        </div>
+        <div class="hcard-field">
+          <label class="hcard-label" for="hf-area">Practice Area</label>
+          <select class="hcard-select" id="hf-area">
+            <option value="">Select practice area</option>
+            <option>Corporate Law</option><option>Real Estate &amp; Property</option><option>Insolvency &amp; IBC</option><option>Banking &amp; Finance</option><option>RERA &amp; Arbitration</option><option>Dispute Resolution</option><option>Media &amp; Entertainment</option><option>Sports Law</option><option>Tax Advisory</option><option>Infrastructure &amp; Energy</option><option>Technology &amp; Data Privacy</option><option>Due Diligence</option>
+          </select>
+        </div>
+        <button class="hcard-btn" type="submit">Request Callback &#8594;</button>
+      </form>
+      <p class="hcard-disc">This does not constitute legal advice or a client-attorney relationship.</p>
     </div>
   </div>
-  <div class="hero-r">
-    <img src="public/founder.jpeg" alt="Vishwadeep Hooda, Founder and Managing Partner"/>
+  <div class="hero-stats-bar" id="hStat">
+    <div class="hstat"><div class="hstat-n">12</div><div class="hstat-l">Practice Areas</div></div>
+    <div class="hstat"><div class="hstat-n">11</div><div class="hstat-l">Indian States</div></div>
+    <div class="hstat"><div class="hstat-n">10+</div><div class="hstat-l">Years in Practice</div></div>
+    <div class="hstat"><div class="hstat-n">40K+</div><div class="hstat-l">Acres in Title Work</div></div>
   </div>
 </section>
 
@@ -745,205 +844,19 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
         <p class="prac-sub rv d1">From boardroom disputes to renewable energy contracts. The same rigour across every domain.</p>
       </div>
     </div>
-    <div class="prac-list">
-
-      <details class="pa rv">
-        <summary>
-          <span class="pa-num">01</span>
-          <span class="pa-name">Corporate Law</span>
-          <span class="pa-icon">+</span>
-        </summary>
-        <div class="pa-body">
-          <p class="pa-desc">Company formation, governance frameworks, M&amp;A advisory, shareholder agreements, board compliance and regulatory filings under the Companies Act, 2013.</p>
-          <div class="pa-tags">
-            <span class="pa-tag">M&amp;A</span>
-            <span class="pa-tag">Governance</span>
-            <span class="pa-tag">Shareholder Agreements</span>
-            <span class="pa-tag">NCLT</span>
-          </div>
-        </div>
-      </details>
-
-      <details class="pa rv d1">
-        <summary>
-          <span class="pa-num">02</span>
-          <span class="pa-name">Real Estate &amp; Property</span>
-          <span class="pa-icon">+</span>
-        </summary>
-        <div class="pa-body">
-          <p class="pa-desc">Title investigation, development agreements, acquisition structuring, leasing and conveyancing. Extensive experience across residential, commercial and agricultural land.</p>
-          <div class="pa-tags">
-            <span class="pa-tag">Title Search</span>
-            <span class="pa-tag">Conveyancing</span>
-            <span class="pa-tag">Development Agreements</span>
-            <span class="pa-tag">Leasing</span>
-          </div>
-        </div>
-      </details>
-
-      <details class="pa rv d2">
-        <summary>
-          <span class="pa-num">03</span>
-          <span class="pa-name">Insolvency &amp; IBC</span>
-          <span class="pa-icon">+</span>
-        </summary>
-        <div class="pa-body">
-          <p class="pa-desc">Corporate insolvency resolution, liquidation proceedings, resolution plan formulation and defence before NCLT and NCLAT.</p>
-          <div class="pa-tags">
-            <span class="pa-tag">CIRP</span>
-            <span class="pa-tag">Resolution Plans</span>
-            <span class="pa-tag">NCLT / NCLAT</span>
-            <span class="pa-tag">Liquidation</span>
-          </div>
-        </div>
-      </details>
-
-      <details class="pa rv">
-        <summary>
-          <span class="pa-num">04</span>
-          <span class="pa-name">Banking &amp; Finance</span>
-          <span class="pa-icon">+</span>
-        </summary>
-        <div class="pa-body">
-          <p class="pa-desc">Debt restructuring, NPA resolution, security enforcement, loan documentation and regulatory compliance for banks, NBFCs and borrowers.</p>
-          <div class="pa-tags">
-            <span class="pa-tag">NPA Resolution</span>
-            <span class="pa-tag">Debt Restructuring</span>
-            <span class="pa-tag">SARFAESI</span>
-            <span class="pa-tag">DRT</span>
-          </div>
-        </div>
-      </details>
-
-      <details class="pa rv d1">
-        <summary>
-          <span class="pa-num">05</span>
-          <span class="pa-name">RERA &amp; Arbitration</span>
-          <span class="pa-icon">+</span>
-        </summary>
-        <div class="pa-body">
-          <p class="pa-desc">Real Estate Regulatory Authority filings, promoter compliance, home buyer representation and arbitration proceedings under the Arbitration and Conciliation Act.</p>
-          <div class="pa-tags">
-            <span class="pa-tag">RERA Filings</span>
-            <span class="pa-tag">Arbitration</span>
-            <span class="pa-tag">Conciliation</span>
-          </div>
-        </div>
-      </details>
-
-      <details class="pa rv d2">
-        <summary>
-          <span class="pa-num">06</span>
-          <span class="pa-name">Dispute Resolution</span>
-          <span class="pa-icon">+</span>
-        </summary>
-        <div class="pa-body">
-          <p class="pa-desc">Civil and commercial litigation before District Courts, High Courts and the Supreme Court of India. Injunctions, appeals and execution proceedings.</p>
-          <div class="pa-tags">
-            <span class="pa-tag">High Court</span>
-            <span class="pa-tag">Supreme Court</span>
-            <span class="pa-tag">Injunctions</span>
-            <span class="pa-tag">Appeals</span>
-          </div>
-        </div>
-      </details>
-
-      <details class="pa rv">
-        <summary>
-          <span class="pa-num">07</span>
-          <span class="pa-name">Media &amp; Entertainment</span>
-          <span class="pa-icon">+</span>
-        </summary>
-        <div class="pa-body">
-          <p class="pa-desc">Content licensing, production agreements, rights management, celebrity endorsement contracts and regulatory compliance for media companies and creators.</p>
-          <div class="pa-tags">
-            <span class="pa-tag">Licensing</span>
-            <span class="pa-tag">Rights Management</span>
-            <span class="pa-tag">Endorsements</span>
-          </div>
-        </div>
-      </details>
-
-      <details class="pa rv d1">
-        <summary>
-          <span class="pa-num">08</span>
-          <span class="pa-name">Sports Law</span>
-          <span class="pa-icon">+</span>
-        </summary>
-        <div class="pa-body">
-          <p class="pa-desc">Athlete representation, federation disputes, sponsorship and broadcast agreements, event contracts and sports franchise structuring.</p>
-          <div class="pa-tags">
-            <span class="pa-tag">Athlete Representation</span>
-            <span class="pa-tag">Sponsorship</span>
-            <span class="pa-tag">Federation Disputes</span>
-          </div>
-        </div>
-      </details>
-
-      <details class="pa rv d2">
-        <summary>
-          <span class="pa-num">09</span>
-          <span class="pa-name">Tax Advisory</span>
-          <span class="pa-icon">+</span>
-        </summary>
-        <div class="pa-body">
-          <p class="pa-desc">Income tax prosecution defence, tax structuring, transfer pricing advisory and representation before Income Tax Appellate Tribunal and High Courts.</p>
-          <div class="pa-tags">
-            <span class="pa-tag">ITAT</span>
-            <span class="pa-tag">Prosecution Defence</span>
-            <span class="pa-tag">Transfer Pricing</span>
-          </div>
-        </div>
-      </details>
-
-      <details class="pa rv">
-        <summary>
-          <span class="pa-num">10</span>
-          <span class="pa-name">Infrastructure &amp; Energy</span>
-          <span class="pa-icon">+</span>
-        </summary>
-        <div class="pa-body">
-          <p class="pa-desc">Renewable energy project agreements, PPP structuring, government procurement contracts and project finance documentation for energy and infrastructure developers.</p>
-          <div class="pa-tags">
-            <span class="pa-tag">Renewable Energy</span>
-            <span class="pa-tag">PPP</span>
-            <span class="pa-tag">Project Finance</span>
-          </div>
-        </div>
-      </details>
-
-      <details class="pa rv d1">
-        <summary>
-          <span class="pa-num">11</span>
-          <span class="pa-name">Technology &amp; Data Privacy</span>
-          <span class="pa-icon">+</span>
-        </summary>
-        <div class="pa-body">
-          <p class="pa-desc">Data protection compliance under the DPDP Act 2023, technology agreements, SaaS contracts, IT policy drafting and digital regulatory advisory.</p>
-          <div class="pa-tags">
-            <span class="pa-tag">DPDP Act</span>
-            <span class="pa-tag">SaaS Contracts</span>
-            <span class="pa-tag">IT Policy</span>
-          </div>
-        </div>
-      </details>
-
-      <details class="pa rv d2">
-        <summary>
-          <span class="pa-num">12</span>
-          <span class="pa-name">Due Diligence</span>
-          <span class="pa-icon">+</span>
-        </summary>
-        <div class="pa-body">
-          <p class="pa-desc">Transactional due diligence, legal audit and risk assessment across corporate, real estate, employment and regulatory matters for acquirers and investors.</p>
-          <div class="pa-tags">
-            <span class="pa-tag">Legal Audit</span>
-            <span class="pa-tag">Risk Assessment</span>
-            <span class="pa-tag">M&amp;A DD</span>
-          </div>
-        </div>
-      </details>
-
+    <div class="prac-cards">
+      <a class="prac-card rv" href="#contact"><div class="prac-card-num">01</div><div class="prac-card-name">Corporate Law</div><div class="prac-card-desc">Company formation, governance, M&amp;A advisory, shareholder agreements and board compliance.</div><div class="prac-card-arr">&#8594;</div></a>
+      <a class="prac-card rv d1" href="#contact"><div class="prac-card-num">02</div><div class="prac-card-name">Real Estate &amp; Property</div><div class="prac-card-desc">Title investigation, development agreements, acquisition structuring and conveyancing.</div><div class="prac-card-arr">&#8594;</div></a>
+      <a class="prac-card rv d2" href="#contact"><div class="prac-card-num">03</div><div class="prac-card-name">Insolvency &amp; IBC</div><div class="prac-card-desc">CIRP, liquidation and resolution plan formulation before NCLT and NCLAT.</div><div class="prac-card-arr">&#8594;</div></a>
+      <a class="prac-card rv d3" href="#contact"><div class="prac-card-num">04</div><div class="prac-card-name">Banking &amp; Finance</div><div class="prac-card-desc">Debt restructuring, NPA resolution, security enforcement and loan documentation.</div><div class="prac-card-arr">&#8594;</div></a>
+      <a class="prac-card rv" href="#contact"><div class="prac-card-num">05</div><div class="prac-card-name">RERA &amp; Arbitration</div><div class="prac-card-desc">RERA filings, promoter compliance and arbitration proceedings.</div><div class="prac-card-arr">&#8594;</div></a>
+      <a class="prac-card rv d1" href="#contact"><div class="prac-card-num">06</div><div class="prac-card-name">Dispute Resolution</div><div class="prac-card-desc">Civil and commercial litigation before District Courts, High Courts and Supreme Court.</div><div class="prac-card-arr">&#8594;</div></a>
+      <a class="prac-card rv d2" href="#contact"><div class="prac-card-num">07</div><div class="prac-card-name">Media &amp; Entertainment</div><div class="prac-card-desc">Content licensing, production agreements, rights management and regulatory compliance.</div><div class="prac-card-arr">&#8594;</div></a>
+      <a class="prac-card rv d3" href="#contact"><div class="prac-card-num">08</div><div class="prac-card-name">Sports Law</div><div class="prac-card-desc">Athlete representation, federation disputes and sponsorship agreements.</div><div class="prac-card-arr">&#8594;</div></a>
+      <a class="prac-card rv" href="#contact"><div class="prac-card-num">09</div><div class="prac-card-name">Tax Advisory</div><div class="prac-card-desc">Income tax prosecution defence, tax structuring and ITAT representation.</div><div class="prac-card-arr">&#8594;</div></a>
+      <a class="prac-card rv d1" href="#contact"><div class="prac-card-num">10</div><div class="prac-card-name">Infrastructure &amp; Energy</div><div class="prac-card-desc">Renewable energy contracts, PPP structuring and project finance documentation.</div><div class="prac-card-arr">&#8594;</div></a>
+      <a class="prac-card rv d2" href="#contact"><div class="prac-card-num">11</div><div class="prac-card-name">Technology &amp; Data Privacy</div><div class="prac-card-desc">DPDP Act compliance, technology agreements and digital regulatory advisory.</div><div class="prac-card-arr">&#8594;</div></a>
+      <a class="prac-card rv d3" href="#contact"><div class="prac-card-num">12</div><div class="prac-card-name">Due Diligence</div><div class="prac-card-desc">Transactional legal audit and risk assessment for acquirers and investors.</div><div class="prac-card-arr">&#8594;</div></a>
     </div>
   </div>
 </section>
@@ -953,10 +866,17 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
   <div class="w">
     <div class="about-grid">
       <div class="about-photo-col rv">
-        <img src="public/founder.jpeg" alt="Vishwadeep Hooda" class="about-photo"/>
-        <div class="about-credit-name">Vishwadeep Hooda</div>
-        <div class="about-credit-title">Founder &amp; Managing Partner</div>
-        <div class="about-rule"></div>
+        <div style="background:var(--nk);padding:48px 40px;position:sticky;top:88px">
+          <div style="font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--cu);margin-bottom:32px">The Firm</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,40px);font-weight:600;line-height:1.05;color:#F7F4EF;margin-bottom:8px">NVP<br>Associates</div>
+          <div style="font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,244,239,.35);margin-bottom:36px">Est. 2014 &middot; New Delhi</div>
+          <div style="border-top:1px solid rgba(247,244,239,.1);padding-top:28px;display:flex;flex-direction:column;gap:20px">
+            <div><div style="font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cu);margin-bottom:6px">Offices</div><div style="font-family:'Jost',sans-serif;font-size:14px;color:rgba(247,244,239,.6);line-height:1.6">New Delhi &middot; Gurgaon &middot; Chandigarh</div></div>
+            <div><div style="font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cu);margin-bottom:6px">Registration</div><div style="font-family:'Jost',sans-serif;font-size:13px;color:rgba(247,244,239,.4)">UDYAM-HR-05-0214259</div></div>
+            <div><div style="font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cu);margin-bottom:6px">Bar Enrolment</div><div style="font-family:'Jost',sans-serif;font-size:13px;color:rgba(247,244,239,.4)">Bar Council of Delhi</div></div>
+          </div>
+        </div>
+      </div>
       </div>
       <div class="about-text">
         <h2 class="about-h rv">Built for work<br>that doesn't fit<br>a <em>template.</em></h2>
@@ -1039,6 +959,19 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
       </div>
     </div>
     <p class="lead-note rv">NVP Associates operates across New Delhi, Gurgaon and Chandigarh with associates specialising in each core practice area. All matters are supervised at partner level.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="w">
+    <h2 class="test-h rv">What clients <em>say.</em></h2>
+    <p class="test-sub rv d1">Shared with permission. Client identities withheld in accordance with professional rules.</p>
+    <div class="test-grid">
+      <div class="test-card rv"><p class="test-quote">NVP Associates handled our NCLT matter with a level of precision I have not encountered at comparable firms. They understood the commercial dimension, not just the legal one.</p><div class="test-rule"></div><div class="test-attr">Senior Executive</div><div class="test-role">NBFC, New Delhi</div></div>
+      <div class="test-card rv d1"><p class="test-quote">Their title investigation on our 12,000-acre acquisition was exhaustive and saved us from a transaction that would have been a disaster. Worth every rupee of the fee.</p><div class="test-rule"></div><div class="test-attr">Managing Director</div><div class="test-role">Real Estate Developer, Haryana</div></div>
+      <div class="test-card rv d2"><p class="test-quote">We engaged NVP for a media rights dispute. Vishwadeep's understanding of the content licensing landscape in India is exceptional. The matter was resolved in our favour.</p><div class="test-rule"></div><div class="test-attr">Legal Head</div><div class="test-role">Media Company, Mumbai</div></div>
+    </div>
   </div>
 </section>
 
@@ -1182,6 +1115,16 @@ mob.addEventListener('click', () => {
 });
 document.querySelectorAll('.drawer-link').forEach(a => a.addEventListener('click', closeD));
 document.addEventListener('click', e => { if(!drawer.contains(e.target)&&!mob.contains(e.target)) closeD(); });
+
+// ── Hero card + form
+setTimeout(() => document.getElementById('hCard')?.classList.add('in'), 400);
+document.getElementById('heroForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const btn = e.target.querySelector('.hcard-btn');
+  const orig = btn.innerHTML;
+  btn.textContent = 'Sending...'; btn.style.opacity = '.6'; btn.style.pointerEvents = 'none';
+  setTimeout(() => { btn.innerHTML = orig; btn.style.opacity = ''; btn.style.pointerEvents = ''; e.target.reset(); }, 2000);
+});
 
 // ── Hero reveal on load
 (function(){
