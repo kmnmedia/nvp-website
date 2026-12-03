@@ -3,801 +3,676 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>NVP Associates — Advocates & Legal Consultants</title>
+<title>NVP Associates - Advocates & Legal Consultants</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"/>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{font-size:16px;scroll-behavior:smooth}
-
+/* ━━ TOKENS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 :root{
-  --cream:#F5F1EB;
-  --ink:#1A1714;
-  --ink-2:#2D2924;
-  --ink-3:#4A4440;
-  --muted:#8A8278;
-  --copper:#8B5E3C;
-  --copper-lt:rgba(139,94,60,.12);
-  --navy:#0E1A27;
-  --rule:rgba(26,23,20,.09);
-  --rule-lt:rgba(26,23,20,.05);
+  --bg:         #F5F7FC;
+  --surface:    #FFFFFF;
+  --surface-2:  #EAEEf7;
+  --text:       #0C1A2E;
+  --text-2:     #3A4A5C;
+  --text-3:     #6B7A8D;
+  --brand:      #1A3660;
+  --brand-h:    #122849;
+  --brand-lt:   #E8EEF9;
+  --gold:       #A8873A;
+  --border:     #D8DEE9;
+  --border-2:   rgba(13,26,46,.07);
+  --r:          8px;
+  --nav-h:      64px;
+  --ease:       cubic-bezier(.22,1,.36,1);
 }
 
+/* ━━ RESET ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+img,video{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{border:none;cursor:pointer;background:transparent;font:inherit}
+
+/* ━━ BASE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 body{
-  background:var(--cream);
-  color:var(--ink);
+  background:var(--bg);
+  color:var(--text);
   font-family:'Urbanist',sans-serif;
   font-size:16px;line-height:1.65;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-.w{max-width:1240px;margin:0 auto;padding:0 44px}
+.w{max-width:1240px;margin:0 auto;padding:0 48px}
 
-/* ─── SCROLL REVEAL ─── */
-.reveal{
-  opacity:0;transform:translateY(28px);
-  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
-}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.reveal-delay-1{transition-delay:.08s}
-.reveal-delay-2{transition-delay:.16s}
-.reveal-delay-3{transition-delay:.24s}
-.reveal-delay-4{transition-delay:.32s}
+/* ━━ SCROLL REVEAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}.d4{transition-delay:.28s}
 
-/* ─── NAV ─── */
+/* ━━ NAV - FROSTED GLASS ━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  background:var(--cream);border-bottom:1px solid var(--rule);
-  height:56px;display:flex;align-items:center;
+  position:sticky;top:0;z-index:200;
+  height:var(--nav-h);
+  background:rgba(255,255,255,0.80);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border-2);
 }
-.nav-in{
-  width:100%;max-width:1240px;margin:0 auto;padding:0 44px;
+.ni{
+  max-width:1240px;margin:0 auto;padding:0 48px;height:100%;
   display:flex;align-items:center;justify-content:space-between;
 }
-.nav-logo img{height:30px;width:auto;mix-blend-mode:multiply;display:block}
-.nav-links{display:flex;gap:30px;list-style:none}
+.nav-logo img{height:34px;width:auto;object-fit:contain}
+.nav-links{display:flex;gap:36px}
 .nav-links a{
-  font-size:14px;font-weight:500;color:var(--ink-3);
-  text-decoration:none;transition:color .18s;
+  font-size:14px;font-weight:500;color:var(--text-2);
+  transition:color .18s;
 }
-.nav-links a:hover{color:var(--ink)}
-.nav-pill{
-  background:var(--navy);color:#fff;
-  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  padding:9px 20px;text-decoration:none;
-  transition:background .2s;
+.nav-links a:hover{color:var(--brand)}
+.nav-cta{
+  background:var(--brand);color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  padding:10px 22px;border-radius:4px;
+  transition:background .2s,transform .15s;
 }
-.nav-pill:hover{background:var(--copper)}
+.nav-cta:hover{background:var(--brand-h)}
+.nav-cta:active{transform:scale(.97)}
 
-/* ─── HERO ─── */
+/* ━━ HERO - SPLIT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 .hero{
-  min-height:100dvh;padding-top:56px;
-  display:flex;flex-direction:column;justify-content:center;
-  position:relative;overflow:hidden;
+  height:calc(100vh - var(--nav-h));
+  display:grid;
+  grid-template-columns:55% 45%;
+  overflow:hidden;
 }
-.hero-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.hero-overlay{position:absolute;inset:0;background:rgba(10,18,30,.65);z-index:1}
-.hero>.w{position:relative;z-index:2}
-.hero .hero-eyebrow{color:rgba(255,255,255,.6)}
-.hero .hero-eyebrow::before{background:var(--copper)}
-.hero .hero-h1{color:#fff}
-.hero .hero-h1 .accent{color:var(--copper)}
-.hero .hero-sub{color:rgba(255,255,255,.78)}
-.hero .link-arr{color:rgba(255,255,255,.72)}
-.hero .link-arr:hover{color:var(--copper)}
-.hero .stats-row{border-color:rgba(255,255,255,.14)}
-.hero .stat-cell{border-color:rgba(255,255,255,.14)}
-.hero .stat-n{color:var(--copper)}
-.hero .stat-l{color:rgba(255,255,255,.58)}
-.hero-body{
-  display:grid;grid-template-columns:1fr 400px;
-  gap:56px;align-items:center;
-  padding:60px 0 0;
+.hero-left{
+  background:var(--surface);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:60px 64px 60px 60px;
+  border-right:1px solid var(--border);
 }
 .hero-eyebrow{
   font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:24px;
-  display:flex;align-items:center;gap:10px;
+  color:var(--brand);margin-bottom:28px;
+  display:flex;align-items:center;gap:12px;
 }
-.hero-eyebrow::before{content:'';display:block;width:20px;height:1.5px;background:var(--muted)}
+.hero-eyebrow::before{content:'';width:28px;height:1.5px;background:var(--brand);flex-shrink:0}
 .hero-h1{
   font-family:'Anton',sans-serif;
-  font-size:clamp(64px,7.5vw,104px);
-  line-height:.91;letter-spacing:-.01em;
-  color:var(--ink);margin-bottom:24px;
+  font-size:clamp(52px,6vw,88px);
+  line-height:.92;letter-spacing:-.02em;
+  color:var(--text);margin-bottom:28px;
+  text-wrap:balance;
 }
-.hero-h1 .accent{color:var(--navy)}
+.hero-h1 span{color:var(--brand)}
 .hero-sub{
-  font-size:17px;font-weight:400;line-height:1.65;
-  color:var(--ink-3);max-width:460px;margin-bottom:36px;
+  font-size:17px;font-weight:400;line-height:1.7;
+  color:var(--text-2);max-width:420px;margin-bottom:40px;
 }
-.hero-actions{display:flex;align-items:center;gap:24px}
-.btn-hero{
-  display:inline-flex;align-items:center;gap:0;
-  background:var(--navy);color:#fff;
-  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  text-decoration:none;overflow:hidden;
-  transition:background .2s;
+.hero-actions{display:flex;align-items:center;gap:22px;margin-bottom:52px}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--brand);color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  padding:14px 28px;border-radius:4px;
+  transition:background .2s,transform .15s;
 }
-.btn-hero:hover{background:var(--ink)}
-.btn-hero:active{transform:translateY(1px)}
-.btn-hero-label{padding:14px 20px}
-.btn-hero-icon{
-  width:46px;height:46px;
-  background:rgba(255,255,255,.12);
-  display:flex;align-items:center;justify-content:center;
-  font-size:18px;transition:transform .2s cubic-bezier(.22,1,.36,1);
-}
-.btn-hero:hover .btn-hero-icon{transform:translateX(4px)}
-.link-arr{
-  font-size:14px;font-weight:500;color:var(--ink-3);
-  text-decoration:none;display:inline-flex;align-items:center;gap:5px;
-  transition:color .18s;
-}
-.link-arr:hover{color:var(--copper)}
-.link-arr .a{transition:transform .2s cubic-bezier(.22,1,.36,1)}
-.link-arr:hover .a{transform:translateX(4px)}
-
-/* ─── CONSULTATION CARD ─── */
-.consult-card{
-  background:#fff;
-  box-shadow:0 2px 0 rgba(26,23,20,.06),0 8px 48px rgba(26,23,20,.08);
-  padding:40px;position:relative;
-}
-.consult-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;
-  height:3px;background:var(--navy);
-}
-.cc-title{
-  font-family:'Anton',sans-serif;font-size:17px;letter-spacing:.02em;
-  color:var(--ink);margin-bottom:5px;
-}
-.cc-sub{font-size:13px;color:var(--muted);margin-bottom:32px}
-
-/* Floating label inputs */
-.fg{position:relative;margin-bottom:24px}
-.fi{
-  width:100%;border:none;border-bottom:1.5px solid rgba(26,23,20,.14);
-  padding:22px 0 9px;
-  font-size:15px;font-family:'Urbanist',sans-serif;
-  background:transparent;color:var(--ink);outline:none;
-  transition:border-color .22s;border-radius:0;
-  -webkit-appearance:none;
-}
-.fi:focus{border-bottom-color:var(--copper)}
-.fi::placeholder{color:transparent}
-.fl{
-  position:absolute;top:20px;left:0;pointer-events:none;
-  font-size:14px;font-family:'Urbanist',sans-serif;
-  color:var(--muted);
-  transition:top .22s cubic-bezier(.4,0,.2,1),
-             font-size .22s cubic-bezier(.4,0,.2,1),
-             letter-spacing .22s,
-             color .22s;
-}
-.fi:focus~.fl,.fi:not(:placeholder-shown)~.fl{
-  top:2px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--copper);
-}
-.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-
-/* Select — static label approach */
-.fg-sel{margin-bottom:24px}
-.fg-sel-label{
-  display:block;font-size:9.5px;font-weight:700;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--copper);margin-bottom:6px;
-}
-.fsel{
-  width:100%;border:none;border-bottom:1.5px solid rgba(26,23,20,.14);
-  padding:10px 24px 10px 0;
-  font-size:15px;font-family:'Urbanist',sans-serif;
-  background:transparent;color:var(--ink);outline:none;
-  appearance:none;cursor:pointer;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8278' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 2px center;
-  transition:border-color .22s;
-}
-.fsel:focus{border-bottom-color:var(--copper);outline:none}
-
-/* Submit button */
-.cc-btn{
-  width:100%;
-  background:var(--navy);color:#fff;
-  font-family:'Urbanist',sans-serif;
-  font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  padding:17px;border:none;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  transition:background .2s,transform .15s;margin-top:4px;margin-bottom:16px;
-}
-.cc-btn:hover{background:var(--copper)}
-.cc-btn:active{transform:translateY(1px)}
-.cc-alt{font-size:12.5px;color:var(--muted);text-align:center}
-.cc-alt a{color:var(--copper);font-weight:600;text-decoration:none;transition:opacity .18s}
-.cc-alt a:hover{opacity:.75}
-
-/* Stats */
-.stats-row{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  border-top:1px solid var(--rule);
-}
-.stat-cell{padding:22px 0;border-right:1px solid var(--rule)}
-.stat-cell:last-child{border-right:none}
-.stat-n{
-  font-family:'Anton',sans-serif;font-size:38px;line-height:1;
-  color:var(--ink);margin-bottom:5px;
-}
-.stat-l{font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-
-/* ─── PRACTICE AREAS ─── */
-.practice{padding:120px 0}
-.sect-eyebrow{
-  font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--copper);margin-bottom:14px;
-  display:flex;align-items:center;gap:10px;
-}
-.sect-eyebrow::before{content:'';display:block;width:18px;height:1.5px;background:var(--copper)}
-.sect-h2{
-  font-family:'Anton',sans-serif;
-  font-size:clamp(48px,5.5vw,72px);
-  line-height:.93;letter-spacing:-.01em;
-  margin-bottom:48px;
-}
-.sect-h2.nb{margin-bottom:12px}
-
-/* Service Cards — 2x2 grid */
-.service-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:0;border:1px solid var(--rule);
-  margin-bottom:32px;
-}
-.s-card{
-  padding:40px;
-  display:flex;flex-direction:column;
-  border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
-  position:relative;overflow:hidden;
-  transition:background .18s;
-  cursor:default;
-}
-.s-card:nth-child(2n){border-right:none}
-.s-card:nth-child(3),.s-card:nth-child(4){border-bottom:none}
-.s-card::after{
-  content:'';position:absolute;bottom:0;left:0;width:0;height:3px;
-  background:var(--copper);
-  transition:width .35s cubic-bezier(.22,1,.36,1);
-}
-.s-card:hover::after{width:100%}
-.s-card:hover{background:rgba(139,94,60,.03)}
-.s-num{
-  font-family:'Anton',sans-serif;font-size:11px;letter-spacing:.12em;
-  color:var(--muted);margin-bottom:24px;
-  transition:color .18s;
-}
-.s-cat{
-  font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:12px;
-  transition:color .18s;
-}
-.s-card:hover .s-cat{color:var(--copper)}
-.s-name{
-  font-size:22px;font-weight:700;letter-spacing:-.025em;
-  color:var(--ink);line-height:1.2;margin-bottom:14px;flex:1;
-}
-.s-desc{
-  font-size:14px;line-height:1.65;color:var(--ink-3);
-  margin-bottom:28px;
-}
-.s-link{
-  display:inline-flex;align-items:center;gap:0;
-  text-decoration:none;
-  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--ink);
-  transition:color .18s;
-}
-.s-link-label{padding-right:8px}
-.s-link-box{
-  width:28px;height:28px;border:1px solid rgba(26,23,20,.15);
-  display:flex;align-items:center;justify-content:center;font-size:14px;
-  transition:background .18s,border-color .18s,transform .2s cubic-bezier(.22,1,.36,1);
-}
-.s-card:hover .s-link{color:var(--copper)}
-.s-card:hover .s-link-box{background:var(--copper);border-color:var(--copper);color:#fff;transform:translateX(4px)}
-
-/* View all practice areas link */
-.view-all-row{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:20px 0;border-top:1px solid var(--rule);
-}
-.view-all-txt{font-size:14px;color:var(--muted)}
-.view-all-link{
-  display:inline-flex;align-items:center;gap:0;
-  text-decoration:none;
-  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--ink);transition:color .18s;
-}
-.view-all-link-label{padding-right:8px}
-.view-all-link-box{
-  width:28px;height:28px;border:1px solid var(--rule);
-  display:flex;align-items:center;justify-content:center;font-size:14px;
-  transition:background .18s,border-color .18s,transform .2s cubic-bezier(.22,1,.36,1);
-}
-.view-all-link:hover{color:var(--copper)}
-.view-all-link:hover .view-all-link-box{background:var(--copper);border-color:var(--copper);color:#fff;transform:translateX(4px)}
-
-/* ─── ABOUT ─── */
-.about{padding:120px 0;border-top:1px solid var(--rule)}
-.about-cols{
-  display:grid;grid-template-columns:1fr 300px;
-  gap:72px;align-items:start;
-}
-.about-h2{
-  font-family:'Urbanist',sans-serif;
-  font-size:clamp(36px,4vw,52px);
-  font-weight:700;line-height:1.1;letter-spacing:-.025em;
-  color:var(--ink);margin-bottom:24px;
-}
-.about-h2 em{font-style:italic;color:var(--navy)}
-.about-p{font-size:16px;line-height:1.72;color:var(--ink-3);margin-bottom:20px}
-.about-pull{
-  font-size:17px;font-weight:500;font-style:italic;
-  color:var(--navy);line-height:1.5;
-  border-left:2px solid var(--copper);padding-left:20px;
-  margin:28px 0;
-}
-.about-tags{display:flex;flex-wrap:wrap;gap:7px}
-.a-tag{
-  font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);border:1px solid rgba(26,23,20,.1);
-  padding:4px 11px;transition:border-color .18s,color .18s;
-}
-.a-tag:hover{border-color:var(--copper);color:var(--copper)}
-/* Stats stack */
-.stats-stack{display:flex;flex-direction:column;gap:1px;background:var(--rule)}
-.ss{background:var(--cream);padding:28px 24px}
-.ss-n{
-  font-family:'Anton',sans-serif;font-size:48px;line-height:1;
-  color:var(--ink);margin-bottom:5px;
-}
-.ss-l{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.ss-d{font-size:13px;color:var(--ink-3);margin-top:5px;line-height:1.5}
-.about-img-row{margin-top:60px}
-.about-img{
-  width:100%;height:380px;
-  object-fit:cover;object-position:center 30%;
-  filter:saturate(.72);display:block;
-}
-
-/* ─── APPROACH ─── */
-.approach{padding:100px 0;background:#EDE8DF}
-.approach-h2{
-  font-family:'Anton',sans-serif;
-  font-size:clamp(44px,5vw,64px);
-  line-height:.93;letter-spacing:-.01em;
-  color:var(--ink);margin-bottom:52px;
-}
-.principles{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:1px;background:rgba(26,23,20,.1);
-}
-.p-col{
-  background:#EDE8DF;
-  padding:36px 32px 36px 0;
-}
-.p-col:not(:first-child){padding-left:32px}
-.p-col:last-child{padding-right:0}
-.p-ghost{
-  font-family:'Anton',sans-serif;font-size:56px;line-height:1;
-  color:rgba(26,23,20,.06);margin-bottom:16px;display:block;
-}
-.p-word{
-  font-family:'Anton',sans-serif;font-size:28px;line-height:.93;
-  color:var(--ink);margin-bottom:14px;letter-spacing:-.01em;
-}
-.p-desc{font-size:14.5px;line-height:1.65;color:var(--ink-3)}
-
-/* ─── TEAM ─── */
-.team{padding:120px 0;border-top:1px solid var(--rule)}
-.team-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:52px}
-.team-h2{
-  font-family:'Anton',sans-serif;
-  font-size:clamp(48px,5.5vw,72px);
-  line-height:.93;letter-spacing:-.01em;
-}
-.view-all{
-  font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);text-decoration:none;
+.btn-primary:hover{background:var(--brand-h)}
+.btn-primary:active{transform:scale(.97)}
+.btn-ghost{
+  font-size:14px;font-weight:500;color:var(--text-2);
   display:inline-flex;align-items:center;gap:5px;
   transition:color .18s;
 }
-.view-all:hover{color:var(--copper)}
-.view-all .a{transition:transform .2s cubic-bezier(.22,1,.36,1)}
-.view-all:hover .a{transform:translateX(4px)}
-.team-cards{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-/* Team card with hover overlay */
-.t-card{}
-.t-photo-wrap{position:relative;overflow:hidden;margin-bottom:0}
-.t-photo{
-  width:100%;height:380px;
-  object-fit:cover;object-position:top center;
-  filter:grayscale(.1) saturate(.85);display:block;
-  transition:transform .5s cubic-bezier(.22,1,.36,1);
-}
-.t-card:hover .t-photo{transform:scale(1.04)}
-.t-overlay{
-  position:absolute;bottom:0;left:0;right:0;
-  background:linear-gradient(to top,rgba(14,26,39,.96) 0%,rgba(14,26,39,.85) 60%,transparent 100%);
-  padding:32px 28px 28px;
-  transform:translateY(100%);
-  transition:transform .4s cubic-bezier(.22,1,.36,1);
-}
-.t-card:hover .t-overlay{transform:translateY(0)}
-.t-bio{font-size:13.5px;line-height:1.65;color:rgba(255,255,255,.75);margin-bottom:16px}
-.t-view-btn{
-  display:inline-flex;align-items:center;gap:0;
-  text-decoration:none;
-  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:#fff;
-}
-.t-view-box{
-  width:26px;height:26px;border:1px solid rgba(255,255,255,.25);
-  display:flex;align-items:center;justify-content:center;
-  margin-left:8px;font-size:13px;
-  transition:background .18s,border-color .18s,transform .2s cubic-bezier(.22,1,.36,1);
-}
-.t-card:hover .t-view-box{background:var(--copper);border-color:var(--copper);transform:translateX(4px)}
-.t-meta{padding:20px 0 0}
-.t-role{
-  font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--copper);margin-bottom:6px;
-}
-.t-name{
-  font-family:'Anton',sans-serif;font-size:24px;line-height:1.05;
-  letter-spacing:.01em;margin-bottom:10px;
-}
-.t-tags{display:flex;flex-wrap:wrap;gap:6px}
-.t-tag{
-  font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);border:1px solid rgba(26,23,20,.1);padding:3px 9px;
-  transition:border-color .18s,color .18s;
-}
-.t-tag:hover{border-color:var(--copper);color:var(--copper)}
+.btn-ghost:hover{color:var(--brand)}
+.btn-ghost .arr{transition:transform .2s var(--ease)}
+.btn-ghost:hover .arr{transform:translateX(4px)}
 
-/* ─── INSIGHTS ─── */
-.insights{padding:120px 0;border-top:1px solid var(--rule)}
-.ins-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}
+.hero-stats{
+  display:flex;gap:0;
+  border-top:1px solid var(--border);
+  padding-top:28px;
+}
+.hs{flex:1;padding-right:20px;border-right:1px solid var(--border);margin-right:20px}
+.hs:last-child{border-right:none;padding-right:0;margin-right:0}
+.hs-n{
+  font-family:'Anton',sans-serif;font-size:30px;line-height:1;
+  color:var(--brand);margin-bottom:4px;
+}
+.hs-l{font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-3)}
+
+/* Hero Video Panel */
+.hero-right{position:relative;overflow:hidden;background:var(--text)}
+.hero-right video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+}
+.hero-right::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(255,255,255,.12) 0%,transparent 25%);
+  pointer-events:none;z-index:1;
+}
+
+/* ━━ SERVICES CAROUSEL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.services{padding:96px 0;background:var(--bg)}
+.sec-hd{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:40px;
+}
+.sec-h2{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(36px,4vw,54px);
+  line-height:.95;letter-spacing:-.01em;
+  color:var(--text);
+}
+.sec-sub{
+  font-size:15px;color:var(--text-3);margin-top:12px;
+  max-width:420px;line-height:1.6;
+}
+.car-ctrl{display:flex;gap:8px;flex-shrink:0;margin-left:32px}
+.car-btn{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--text-2);
+  transition:background .18s,border-color .18s,color .18s;
+}
+.car-btn:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.car-track-wrap{position:relative;overflow:hidden}
+.car-track{
+  display:flex;gap:20px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  -ms-overflow-style:none;scrollbar-width:none;
+  padding-bottom:4px;
+}
+.car-track::-webkit-scrollbar{display:none}
+.sv-card{
+  flex:0 0 288px;
+  scroll-snap-align:start;
+  background:rgba(255,255,255,0.78);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(216,222,233,0.7);
+  border-top:3px solid var(--brand);
+  border-radius:var(--r);
+  padding:28px 24px 24px;
+  display:flex;flex-direction:column;
+  transition:box-shadow .2s,transform .2s;
+}
+.sv-card:hover{
+  box-shadow:0 8px 32px rgba(26,54,96,.10);
+  transform:translateY(-2px);
+}
+.sv-cat{
+  font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--brand);margin-bottom:12px;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.sv-cat::before{content:'';width:14px;height:1.5px;background:var(--brand)}
+.sv-name{
+  font-family:'Anton',sans-serif;font-size:21px;line-height:1.1;
+  color:var(--text);margin-bottom:12px;
+}
+.sv-desc{font-size:14px;line-height:1.65;color:var(--text-3);flex:1;margin-bottom:20px}
+.sv-link{
+  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--brand);display:inline-flex;align-items:center;gap:5px;
+  transition:gap .2s var(--ease);
+}
+.sv-link:hover{gap:9px}
+
+/* ━━ ABOUT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.about{padding:96px 0;background:var(--surface)}
+.about-cols{display:grid;grid-template-columns:1fr 320px;gap:80px;align-items:start;margin-bottom:60px}
+.about-h2{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(36px,4vw,52px);
+  line-height:1;letter-spacing:-.01em;
+  color:var(--text);margin-bottom:24px;
+}
+.about-h2 em{color:var(--brand);font-style:normal}
+.about-p{font-size:16px;line-height:1.75;color:var(--text-2);margin-bottom:16px;max-width:52ch}
+.about-pull{
+  font-size:17px;font-weight:600;line-height:1.5;
+  color:var(--brand);
+  border-left:3px solid var(--brand);
+  padding-left:20px;
+  margin:28px 0;
+  font-style:normal;
+}
+.about-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.a-tag{
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:6px 14px;border-radius:999px;
+  background:var(--brand-lt);color:var(--brand);
+}
+.stats-stack{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.ss{padding:28px 24px;border-bottom:1px solid var(--border)}
+.ss:last-child{border-bottom:none}
+.ss-n{
+  font-family:'Anton',sans-serif;font-size:40px;line-height:1;
+  color:var(--brand);margin-bottom:4px;
+}
+.ss-l{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin-bottom:6px}
+.ss-d{font-size:13px;color:var(--text-3);line-height:1.5}
+.about-img-row{border-radius:var(--r);overflow:hidden;height:320px}
+.about-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+
+/* ━━ APPROACH ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.approach{padding:96px 0;background:var(--bg)}
+.approach-h2{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(32px,3.5vw,46px);
+  color:var(--text);margin-bottom:56px;
+  letter-spacing:-.01em;
+}
+.approach-cols{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:2px solid var(--brand);
+}
+.p-col{padding:36px 36px 36px 0}
+.p-col+.p-col{padding-left:36px;border-left:1px solid var(--border)}
+.p-word{
+  font-family:'Anton',sans-serif;font-size:28px;letter-spacing:-.01em;
+  color:var(--brand);margin-bottom:16px;
+}
+.p-desc{font-size:15px;line-height:1.7;color:var(--text-2)}
+
+/* ━━ TEAM ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.team{padding:96px 0;background:var(--surface)}
+.team-label{
+  font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--brand);margin-bottom:12px;
+}
+.team-h2{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(32px,3.5vw,46px);
+  color:var(--text);letter-spacing:-.01em;margin-bottom:48px;
+}
+.founder-card{
+  display:grid;grid-template-columns:260px 1fr;
+  gap:0;
+  border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;
+}
+.fc-img{
+  position:relative;overflow:hidden;
+  background:var(--bg);
+}
+.fc-img img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+}
+.fc-body{
+  padding:40px 48px;
+  display:flex;flex-direction:column;justify-content:center;
+  border-left:1px solid var(--border);
+}
+.fc-role{
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--brand);margin-bottom:8px;
+}
+.fc-name{
+  font-family:'Anton',sans-serif;font-size:36px;letter-spacing:-.01em;
+  color:var(--text);margin-bottom:20px;
+  line-height:1;
+}
+.fc-bio{
+  font-size:15px;line-height:1.75;color:var(--text-2);
+  max-width:52ch;margin-bottom:24px;
+}
+.fc-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:28px}
+.fc-tag{
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 12px;border-radius:999px;
+  background:var(--brand-lt);color:var(--brand);
+}
+.fc-link{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--brand);color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  padding:12px 24px;border-radius:4px;width:fit-content;
+  transition:background .2s;
+}
+.fc-link:hover{background:var(--brand-h)}
+
+/* ━━ INSIGHTS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.insights{padding:96px 0;background:var(--bg)}
+.ins-hd{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:40px;
+}
 .ins-h2{
   font-family:'Anton',sans-serif;
-  font-size:clamp(48px,5.5vw,72px);
-  line-height:.93;letter-spacing:-.01em;
+  font-size:clamp(32px,3.5vw,46px);
+  color:var(--text);letter-spacing:-.01em;
 }
-.ins-layout{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule)}
-.ins-feat{background:var(--cream)}
-.ins-feat-img{
-  width:100%;aspect-ratio:16/9;
-  object-fit:cover;filter:saturate(.78);display:block;
-  transition:transform .5s cubic-bezier(.22,1,.36,1);
+.view-all-link{
+  font-size:14px;font-weight:600;color:var(--brand);
+  display:inline-flex;align-items:center;gap:5px;
+  transition:gap .2s var(--ease);
 }
-.ins-feat:hover .ins-feat-img{transform:scale(1.02)}
-.ins-feat-body{padding:28px 0 0}
-.ins-cat-tag{
-  font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--copper);margin-bottom:12px;
+.view-all-link:hover{gap:9px}
+.ins-layout{display:grid;grid-template-columns:1fr 340px;gap:32px}
+.ins-feat-wrap{border-radius:var(--r);overflow:hidden;height:220px;margin-bottom:20px}
+.ins-feat-img{width:100%;height:100%;object-fit:cover}
+.ins-cat{
+  font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--brand);margin-bottom:10px;
+  display:inline-block;padding:4px 10px;
+  background:var(--brand-lt);border-radius:999px;
 }
 .ins-title-lg{
-  font-family:'Urbanist',sans-serif;font-size:21px;font-weight:700;
-  color:var(--ink);line-height:1.3;letter-spacing:-.02em;
-  text-decoration:none;display:block;margin-bottom:12px;transition:color .18s;
+  display:block;font-size:20px;font-weight:700;line-height:1.35;
+  color:var(--text);margin-bottom:12px;
+  transition:color .18s;
 }
-.ins-title-lg:hover{color:var(--copper)}
-.ins-dsc{font-size:14px;line-height:1.65;color:var(--ink-3);margin-bottom:16px}
-.ins-meta{font-size:12px;font-weight:500;color:var(--muted);display:flex;gap:7px;align-items:center}
-/* Stacked cards on right */
-.ins-stack{background:var(--cream);display:flex;flex-direction:column}
+.ins-title-lg:hover{color:var(--brand)}
+.ins-dsc{font-size:14px;line-height:1.65;color:var(--text-3);margin-bottom:12px;max-width:52ch}
+.ins-meta{font-size:12px;color:var(--text-3);display:flex;gap:8px;flex-wrap:wrap}
+.ins-stack{
+  display:flex;flex-direction:column;gap:0;
+  border:1px solid var(--border);border-radius:var(--r);overflow:hidden;
+  background:var(--surface);
+}
 .ins-card{
-  flex:1;padding:24px 0 24px 28px;
-  border-bottom:1px solid var(--rule);
-  display:flex;flex-direction:column;justify-content:space-between;
+  padding:24px;border-bottom:1px solid var(--border);
+  display:flex;flex-direction:column;gap:10px;
+  transition:background .18s;
 }
 .ins-card:last-child{border-bottom:none}
+.ins-card:hover{background:var(--brand-lt)}
 .ins-card-title{
-  font-family:'Urbanist',sans-serif;font-size:16px;font-weight:700;
-  color:var(--ink);line-height:1.35;letter-spacing:-.015em;
-  text-decoration:none;display:block;margin-bottom:10px;transition:color .18s;
+  font-size:15px;font-weight:600;line-height:1.4;
+  color:var(--text);transition:color .18s;
 }
-.ins-card-title:hover{color:var(--copper)}
-.ins-card-meta{font-size:12px;font-weight:500;color:var(--muted)}
+.ins-card:hover .ins-card-title{color:var(--brand)}
+.ins-card-meta{font-size:12px;color:var(--text-3)}
 
-/* ─── CTA + FORM ─── */
-.cta-form{background:var(--navy);padding:100px 0}
+/* ━━ CTA + FORM ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.cta-band{padding:96px 0;background:var(--brand)}
 .cta-cols{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
 .cta-label{
   font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
-  color:rgba(255,255,255,.35);margin-bottom:16px;
-  display:flex;align-items:center;gap:10px;
+  color:rgba(255,255,255,.55);margin-bottom:12px;
 }
-.cta-label::before{content:'';display:block;width:18px;height:1.5px;background:rgba(255,255,255,.35)}
 .cta-h2{
   font-family:'Anton',sans-serif;
-  font-size:clamp(44px,5vw,64px);
-  line-height:.93;letter-spacing:-.01em;
-  color:#fff;margin-bottom:16px;
+  font-size:clamp(32px,3.5vw,48px);
+  line-height:.95;letter-spacing:-.01em;
+  color:#fff;margin-bottom:20px;
 }
-.cta-h2 em{font-style:normal;color:var(--copper)}
-.cta-desc{
-  font-size:16px;line-height:1.65;color:rgba(255,255,255,.52);
-  margin-bottom:36px;
-}
-.cta-contacts{display:flex;flex-direction:column;gap:8px}
-.cta-contact-row{
-  display:flex;align-items:center;gap:10px;
-  font-size:14px;color:rgba(255,255,255,.65);
-}
-.cta-contact-row a{color:#fff;text-decoration:none;font-weight:500;transition:color .18s}
-.cta-contact-row a:hover{color:var(--copper)}
+.cta-h2 em{color:rgba(255,255,255,.7);font-style:italic}
+.cta-desc{font-size:15px;line-height:1.7;color:rgba(255,255,255,.72);margin-bottom:36px;max-width:40ch}
+.cta-contacts{display:flex;flex-direction:column;gap:14px}
+.cc-row{display:flex;flex-direction:column;gap:2px}
+.cc-lbl{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.cc-val{font-size:15px;font-weight:500;color:rgba(255,255,255,.88);transition:color .18s}
+.cc-val:hover{color:#fff}
 
-/* Dark form */
-.df-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.dfg{position:relative;margin-bottom:28px}
-.dfi{
-  width:100%;border:none;border-bottom:1.5px solid rgba(255,255,255,.18);
-  padding:22px 0 9px;
-  font-size:15px;font-family:'Urbanist',sans-serif;
-  background:transparent;color:#fff;outline:none;
-  transition:border-color .22s;border-radius:0;-webkit-appearance:none;
+/* Form on CTA band */
+.cta-form-card{
+  background:rgba(255,255,255,0.09);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:var(--r);padding:36px;
 }
-.dfi::placeholder{color:transparent}
-.dfi:focus{border-bottom-color:var(--copper)}
-.dfl{
-  position:absolute;top:20px;left:0;pointer-events:none;
-  font-size:14px;font-family:'Urbanist',sans-serif;
-  color:rgba(255,255,255,.4);
-  transition:top .22s cubic-bezier(.4,0,.2,1),
-             font-size .22s,letter-spacing .22s,color .22s;
+.fg{margin-bottom:16px}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:0}
+label.lbl{
+  display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.65);margin-bottom:7px;
 }
-.dfi:focus~.dfl,.dfi:not(:placeholder-shown)~.dfl{
-  top:2px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--copper);
+.fi{
+  width:100%;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:4px;
+  color:#fff;
+  font-family:'Urbanist',sans-serif;
+  font-size:15px;padding:11px 14px;
+  transition:border-color .18s,background .18s;
+  outline:none;
 }
-.dfg-sel{margin-bottom:28px}
-.df-sel-lbl{
-  display:block;font-size:9.5px;font-weight:700;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--copper);margin-bottom:8px;
-}
-.dfsel{
-  width:100%;border:none;border-bottom:1.5px solid rgba(255,255,255,.18);
-  padding:10px 24px 10px 0;
-  font-size:15px;font-family:'Urbanist',sans-serif;
-  background:transparent;color:rgba(255,255,255,.85);outline:none;
-  appearance:none;cursor:pointer;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,.4)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 2px center;
-  transition:border-color .22s;
-}
-.dfsel:focus{border-bottom-color:var(--copper);outline:none}
-.dfsel option{background:var(--navy);color:#fff}
-.dftarea{resize:none;height:80px;padding-top:22px}
+.fi::placeholder{color:rgba(255,255,255,.35)}
+.fi:focus{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.12)}
+select.fi option{color:var(--text);background:#fff}
+textarea.fi{resize:vertical;min-height:88px}
 .df-submit{
   width:100%;
-  background:var(--copper);color:#fff;
+  background:#fff;color:var(--brand);
   font-family:'Urbanist',sans-serif;
-  font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  padding:18px;border:none;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  transition:background .2s,transform .15s;margin-top:4px;
+  font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  padding:14px;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:20px;
+  transition:background .2s,color .2s,transform .15s;
 }
-.df-submit:hover{background:#7a5234}
-.df-submit:active{transform:translateY(1px)}
-.df-note{font-size:12px;color:rgba(255,255,255,.3);margin-top:12px;text-align:center}
+.df-submit:hover{background:var(--bg);color:var(--brand-h)}
+.df-submit:active{transform:scale(.98)}
+.df-note{font-size:12px;color:rgba(255,255,255,.45);text-align:center;margin-top:12px}
 
-/* ─── CONTACT INFO ─── */
-.contact{padding:96px 0;border-top:1px solid var(--rule)}
-.contact-label{
-  font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--copper);margin-bottom:14px;
-  display:flex;align-items:center;gap:10px;
+/* ━━ CONTACT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.contact{padding:72px 0;background:var(--surface);border-top:1px solid var(--border)}
+.contact-h{
+  font-family:'Anton',sans-serif;font-size:30px;letter-spacing:-.01em;
+  color:var(--text);margin-bottom:40px;
 }
-.contact-label::before{content:'';display:block;width:18px;height:1.5px;background:var(--copper)}
-.contact-h2{
-  font-family:'Anton',sans-serif;
-  font-size:clamp(44px,5vw,64px);
-  line-height:.93;letter-spacing:-.01em;margin-bottom:52px;
+.c-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.c-lbl{
+  font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--brand);margin-bottom:12px;
 }
-.c-cols{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--rule)}
-.c-col{padding:36px 32px 36px 0;border-right:1px solid var(--rule)}
-.c-col:last-child{padding-right:0;border-right:none}
-.c-col+.c-col{padding-left:32px}
-.c-label{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);margin-bottom:16px}
-.c-name{font-size:14px;font-weight:600;margin-bottom:4px}
-.c-addr{font-size:14px;line-height:1.65;color:var(--ink-3);margin-bottom:14px}
-.c-link{font-size:14px;color:var(--ink-3);text-decoration:none;display:block;margin-bottom:4px;transition:color .18s}
-.c-link:hover{color:var(--copper)}
+.c-name{font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px}
+.c-addr{font-size:14px;line-height:1.65;color:var(--text-2);margin-bottom:12px}
+.c-link{display:block;font-size:14px;color:var(--brand);font-weight:500;margin-bottom:4px;transition:opacity .18s}
+.c-link:hover{opacity:.75}
 
-/* ─── FOOTER ─── */
-footer{background:var(--navy);padding:60px 0 28px;color:rgba(255,255,255,.52)}
-.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
-.f-logo{height:34px;width:auto;filter:brightness(0) invert(1);margin-bottom:12px;display:block}
-.f-tagline{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);margin-bottom:9px}
-.f-about{font-size:13px;line-height:1.65;margin-bottom:9px}
-.f-sister{font-size:12px}
-.f-sister a{color:var(--copper);text-decoration:none}
-.f-col-title{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:14px}
-.f-links{list-style:none}
-.f-links li{margin-bottom:7px}
-.f-links a{font-size:13px;color:rgba(255,255,255,.46);text-decoration:none;transition:color .18s}
+/* ━━ FOOTER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+footer{
+  background:var(--text);color:rgba(255,255,255,.65);
+  padding:60px 0 32px;
+}
+.f-grid{
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:48px;border-bottom:1px solid rgba(255,255,255,.08);
+  padding-bottom:48px;margin-bottom:32px;
+}
+.f-logo{height:36px;width:auto;object-fit:contain;margin-bottom:16px;filter:brightness(0) invert(1);opacity:.85}
+.f-tagline{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+.f-about{font-size:14px;line-height:1.7;color:rgba(255,255,255,.52);margin-bottom:12px;max-width:28ch}
+.f-sister{font-size:13px;color:rgba(255,255,255,.4)}
+.f-sister a{color:rgba(255,255,255,.65);font-weight:500;transition:color .18s}
+.f-sister a:hover{color:#fff}
+.f-col-title{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:16px}
+.f-links{display:flex;flex-direction:column;gap:9px}
+.f-links a{font-size:14px;color:rgba(255,255,255,.58);transition:color .18s}
 .f-links a:hover{color:#fff}
-.f-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.f-copy{font-size:12px}
-.f-legal{display:flex;gap:18px}
-.f-legal a{font-size:12px;color:rgba(255,255,255,.3);text-decoration:none;transition:color .18s}
-.f-legal a:hover{color:rgba(255,255,255,.75)}
-.f-notice{font-size:11px;line-height:1.6;color:rgba(255,255,255,.2);text-align:center;margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.04)}
+.f-bottom{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.f-copy{font-size:13px;color:rgba(255,255,255,.35)}
+.f-legal{display:flex;gap:20px}
+.f-legal a{font-size:13px;color:rgba(255,255,255,.35);transition:color .18s}
+.f-legal a:hover{color:rgba(255,255,255,.65)}
+.f-notice{
+  font-size:12px;line-height:1.65;color:rgba(255,255,255,.25);
+  border-top:1px solid rgba(255,255,255,.07);padding-top:20px;
+}
+
+/* ━━ RESPONSIVE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;height:auto}
+  .hero-left{padding:48px 32px}
+  .hero-right{height:52vw;min-height:260px}
+  .about-cols{grid-template-columns:1fr}
+  .ins-layout{grid-template-columns:1fr}
+  .cta-cols{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr;gap:36px}
+  .founder-card{grid-template-columns:1fr}
+  .fc-img{height:280px}
+  .c-cols{grid-template-columns:1fr;gap:32px}
+  .approach-cols{grid-template-columns:1fr}
+  .p-col+.p-col{border-left:none;border-top:1px solid var(--border)}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .w{padding:0 24px}
+  .hero-left{padding:36px 24px}
+  .f-grid{grid-template-columns:1fr}
+  .hero-stats{flex-wrap:wrap}
+  .hs{flex:1 0 40%;margin-bottom:16px}
+}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <div class="nav-in">
-    <a href="/" class="nav-logo">
+  <div class="ni">
+    <a href="#home" class="nav-logo">
       <img src="public/nvp-logo.jpeg" alt="NVP Associates">
     </a>
     <ul class="nav-links">
       <li><a href="#practice">Practice Areas</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#team">Our Team</a></li>
+      <li><a href="#team">Partners</a></li>
       <li><a href="#insights">Insights</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="#cta" class="nav-pill">Get in touch</a>
+    <a href="#cta" class="nav-cta">Consult Now</a>
   </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <video class="hero-bg-video" autoplay muted loop playsinline preload="none">
-    <source src="public/hero.webm" type="video/webm">
-    <source src="public/hero.mp4" type="video/mp4">
-  </video>
-  <div class="hero-overlay"></div>
-  <div class="w">
-    <div class="hero-body">
-      <!-- Left: headline -->
-      <div class="reveal">
-        <p class="hero-eyebrow">Advocates &amp; Legal Consultants &nbsp;·&nbsp; New Delhi &amp; Gurgaon</p>
-        <h1 class="hero-h1">STRATEGIC<br>LEGAL<br><span class="accent">SOLUTIONS.</span></h1>
-        <p class="hero-sub">A corporate law firm built for the complexity of modern business — energy transition, government procurement, complex transactions, and commercial disputes.</p>
-        <div class="hero-actions">
-          <a href="#practice" class="btn-hero">
-            <span class="btn-hero-label">Explore Our Work</span>
-            <span class="btn-hero-icon">→</span>
-          </a>
-          <a href="#about" class="link-arr">About the Firm <span class="a">→</span></a>
-        </div>
-      </div>
-
-      <!-- Right: Consultation Card with form -->
-      <div class="consult-card reveal reveal-delay-2">
-        <div class="cc-title">START YOUR CONSULTATION</div>
-        <p class="cc-sub">Share your brief. We respond within 24 hours.</p>
-
-        <form onsubmit="return false">
-          <div class="fg-row">
-            <div class="fg">
-              <input class="fi" type="text" id="c-fname" placeholder=" " autocomplete="given-name">
-              <label class="fl" for="c-fname">First Name</label>
-            </div>
-            <div class="fg">
-              <input class="fi" type="text" id="c-lname" placeholder=" " autocomplete="family-name">
-              <label class="fl" for="c-lname">Last Name</label>
-            </div>
-          </div>
-          <div class="fg">
-            <input class="fi" type="email" id="c-email" placeholder=" " autocomplete="email">
-            <label class="fl" for="c-email">Email Address</label>
-          </div>
-          <div class="fg-sel">
-            <label class="fg-sel-label" for="c-area">Practice Area</label>
-            <select class="fsel" id="c-area">
-              <option value="" disabled selected>Select a practice area</option>
-              <option>Dispute Resolution</option>
-              <option>Corporate Advisory</option>
-              <option>Renewable Energy &amp; Power</option>
-              <option>Government Tender &amp; RFP</option>
-              <option>IPR Due Diligence</option>
-              <option>Real Estate &amp; Title</option>
-              <option>Insolvency &amp; IBC</option>
-              <option>Banking &amp; Finance</option>
-              <option>RERA &amp; Arbitration</option>
-              <option>Media &amp; Sports</option>
-              <option>Income Tax Prosecution</option>
-              <option>Technology &amp; Data Privacy</option>
-            </select>
-          </div>
-          <button class="cc-btn" type="submit">
-            <span>Schedule a Consultation</span>
-            <span>→</span>
-          </button>
-        </form>
-        <p class="cc-alt">Or call us: <a href="tel:+919999889977">+91&nbsp;99998&nbsp;89977</a></p>
-      </div>
+  <!-- Left: Text -->
+  <div class="hero-left">
+    <p class="hero-eyebrow rv in">Advocates &amp; Legal Consultants &nbsp;·&nbsp; New Delhi &amp; Gurgaon</p>
+    <h1 class="hero-h1 rv in">STRATEGIC<br>LEGAL<br><span>SOLUTIONS.</span></h1>
+    <p class="hero-sub rv in d1">A corporate law firm built for the complexity of modern business. Energy transition, government procurement, complex transactions, and commercial disputes.</p>
+    <div class="hero-actions rv in d2">
+      <a href="#cta" class="btn-primary">Schedule a Consultation <span>&#8594;</span></a>
+      <a href="#about" class="btn-ghost">About the Firm <span class="arr">&#8594;</span></a>
     </div>
-
-    <!-- Stats strip -->
-    <div class="stats-row">
-      <div class="stat-cell reveal">
-        <div class="stat-n">10+</div>
-        <div class="stat-l">Years of Practice</div>
-      </div>
-      <div class="stat-cell reveal reveal-delay-1">
-        <div class="stat-n">12</div>
-        <div class="stat-l">Practice Areas</div>
-      </div>
-      <div class="stat-cell reveal reveal-delay-2">
-        <div class="stat-n">11</div>
-        <div class="stat-l">States Covered</div>
-      </div>
-      <div class="stat-cell reveal reveal-delay-3">
-        <div class="stat-n">40K+</div>
-        <div class="stat-l">Acres in Title Work</div>
-      </div>
+    <div class="hero-stats rv in d3">
+      <div class="hs"><div class="hs-n">10+</div><div class="hs-l">Years of Practice</div></div>
+      <div class="hs"><div class="hs-n">12</div><div class="hs-l">Practice Areas</div></div>
+      <div class="hs"><div class="hs-n">11</div><div class="hs-l">States Covered</div></div>
+      <div class="hs"><div class="hs-n">40K+</div><div class="hs-l">Acres in Title Work</div></div>
     </div>
+  </div>
+
+  <!-- Right: Video -->
+  <div class="hero-right">
+    <video autoplay muted loop playsinline preload="none">
+      <source src="public/hero.webm" type="video/webm">
+      <source src="public/hero.mp4" type="video/mp4">
+    </video>
   </div>
 </section>
 
 <!-- PRACTICE AREAS -->
-<section class="practice" id="practice">
+<section class="services" id="practice">
   <div class="w">
-    <div class="sect-eyebrow reveal">What We Do</div>
-    <h2 class="sect-h2 nb reveal reveal-delay-1">PRACTICE AREAS</h2>
-    <p class="reveal reveal-delay-2" style="font-size:15px;color:var(--muted);max-width:560px;margin-bottom:40px;line-height:1.65">From renewable energy structuring to government tender advisory — focused legal expertise across 12 practice areas.</p>
-
-    <!-- 4 featured service cards -->
-    <div class="service-grid">
-      <div class="s-card reveal">
-        <div class="s-cat">Litigation</div>
-        <div class="s-name">Dispute Resolution</div>
-        <p class="s-desc">Strategic counsel in commercial disputes, arbitration, and litigation across all forums including Supreme Court, High Courts, NCLT and NCLAT.</p>
-        <a href="#" class="s-link">
-          <span class="s-link-label">Explore</span>
-          <span class="s-link-box">→</span>
-        </a>
+    <div class="sec-hd rv in">
+      <div>
+        <h2 class="sec-h2">PRACTICE AREAS</h2>
+        <p class="sec-sub">12 focused specializations across litigation, advisory, regulatory, and transactions.</p>
       </div>
-      <div class="s-card reveal reveal-delay-1">
-        <div class="s-cat">Advisory</div>
-        <div class="s-name">Corporate Advisory</div>
-        <p class="s-desc">M&amp;A, joint ventures, shareholder agreements, and ongoing governance compliance for businesses at every stage of growth.</p>
-        <a href="#" class="s-link">
-          <span class="s-link-label">Explore</span>
-          <span class="s-link-box">→</span>
-        </a>
-      </div>
-      <div class="s-card reveal reveal-delay-1">
-        <div class="s-cat">Regulatory</div>
-        <div class="s-name">Renewable Energy &amp; Power</div>
-        <p class="s-desc">Project structuring, PPAs, land and policy matters, and regulatory approvals for solar, wind, and broader energy infrastructure.</p>
-        <a href="#" class="s-link">
-          <span class="s-link-label">Explore</span>
-          <span class="s-link-box">→</span>
-        </a>
-      </div>
-      <div class="s-card reveal reveal-delay-2">
-        <div class="s-cat">Transactions</div>
-        <div class="s-name">Real Estate &amp; Title Due Diligence</div>
-        <p class="s-desc">Title searches across 11 Indian states covering 40,000+ acres. Acquisition, RERA, land acquisition, and property transactions.</p>
-        <a href="#" class="s-link">
-          <span class="s-link-label">Explore</span>
-          <span class="s-link-box">→</span>
-        </a>
+      <div class="car-ctrl">
+        <button class="car-btn" id="carPrev" aria-label="Scroll left">&#8592;</button>
+        <button class="car-btn" id="carNext" aria-label="Scroll right">&#8594;</button>
       </div>
     </div>
+    <div class="car-track-wrap rv in d1">
+      <div class="car-track" id="carTrack">
 
-    <!-- View all link -->
-    <div class="view-all-row reveal">
-      <span class="view-all-txt">12 practice areas across 4 categories: Litigation, Advisory, Regulatory, Transactions</span>
-      <a href="/practice-areas" class="view-all-link">
-        <span class="view-all-link-label">View all 12 areas</span>
-        <span class="view-all-link-box">→</span>
-      </a>
+        <div class="sv-card">
+          <div class="sv-cat">Litigation</div>
+          <div class="sv-name">Dispute Resolution</div>
+          <p class="sv-desc">Strategic counsel in commercial disputes, arbitration, and litigation across all forums including Supreme Court, High Courts, NCLT, and NCLAT.</p>
+          <a href="#cta" class="sv-link">Enquire <span>&#8594;</span></a>
+        </div>
+
+        <div class="sv-card">
+          <div class="sv-cat">Advisory</div>
+          <div class="sv-name">Corporate Advisory</div>
+          <p class="sv-desc">M&amp;A, joint ventures, shareholder agreements, and ongoing governance compliance for businesses at every stage of growth.</p>
+          <a href="#cta" class="sv-link">Enquire <span>&#8594;</span></a>
+        </div>
+
+        <div class="sv-card">
+          <div class="sv-cat">Regulatory</div>
+          <div class="sv-name">Renewable Energy &amp; Power</div>
+          <p class="sv-desc">Project structuring, power purchase agreements, land and policy matters, and regulatory approvals for solar, wind, and energy infrastructure.</p>
+          <a href="#cta" class="sv-link">Enquire <span>&#8594;</span></a>
+        </div>
+
+        <div class="sv-card">
+          <div class="sv-cat">Advisory</div>
+          <div class="sv-name">Government Tender &amp; RFP</div>
+          <p class="sv-desc">End-to-end support for government procurement, bid preparation, eligibility analysis, and resolution of tender disputes.</p>
+          <a href="#cta" class="sv-link">Enquire <span>&#8594;</span></a>
+        </div>
+
+        <div class="sv-card">
+          <div class="sv-cat">Transactions</div>
+          <div class="sv-name">IPR Due Diligence</div>
+          <p class="sv-desc">Trademark, patent, and copyright searches and protection strategies for businesses and corporate transactions.</p>
+          <a href="#cta" class="sv-link">Enquire <span>&#8594;</span></a>
+        </div>
+
+        <div class="sv-card">
+          <div class="sv-cat">Transactions</div>
+          <div class="sv-name">Real Estate &amp; Title</div>
+          <p class="sv-desc">Title searches across 11 Indian states covering 40,000+ acres. Acquisition, RERA, land acquisition, and property transactions.</p>
+          <a href="#cta" class="sv-link">Enquire <span>&#8594;</span></a>
+        </div>
+
+        <div class="sv-card">
+          <div class="sv-cat">Litigation</div>
+          <div class="sv-name">Insolvency &amp; IBC</div>
+          <p class="sv-desc">Corporate insolvency resolution, liquidation proceedings, and creditor representation before NCLT and NCLAT.</p>
+          <a href="#cta" class="sv-link">Enquire <span>&#8594;</span></a>
+        </div>
+
+        <div class="sv-card">
+          <div class="sv-cat">Transactions</div>
+          <div class="sv-name">Banking &amp; Finance</div>
+          <p class="sv-desc">Loan structuring, security creation, debt restructuring, and regulatory compliance for lenders and corporate borrowers.</p>
+          <a href="#cta" class="sv-link">Enquire <span>&#8594;</span></a>
+        </div>
+
+        <div class="sv-card">
+          <div class="sv-cat">Regulatory</div>
+          <div class="sv-name">RERA &amp; Arbitration</div>
+          <p class="sv-desc">Compliance advisory, builder-buyer dispute resolution, and arbitration proceedings under the Real Estate Act.</p>
+          <a href="#cta" class="sv-link">Enquire <span>&#8594;</span></a>
+        </div>
+
+        <div class="sv-card">
+          <div class="sv-cat">Advisory</div>
+          <div class="sv-name">Media &amp; Sports</div>
+          <p class="sv-desc">IP licensing, content agreements, broadcasting rights, endorsement contracts, and athlete representation.</p>
+          <a href="#cta" class="sv-link">Enquire <span>&#8594;</span></a>
+        </div>
+
+        <div class="sv-card">
+          <div class="sv-cat">Litigation</div>
+          <div class="sv-name">Income Tax Prosecution</div>
+          <p class="sv-desc">Defense in income tax prosecution matters, departmental proceedings, and appellate representation before ITAT.</p>
+          <a href="#cta" class="sv-link">Enquire <span>&#8594;</span></a>
+        </div>
+
+        <div class="sv-card">
+          <div class="sv-cat">Regulatory</div>
+          <div class="sv-name">Technology &amp; Data Privacy</div>
+          <p class="sv-desc">IT Act compliance, DPDP Act advisory, data protection frameworks, and technology contracts for digital businesses.</p>
+          <a href="#cta" class="sv-link">Enquire <span>&#8594;</span></a>
+        </div>
+
+      </div>
     </div>
   </div>
 </section>
@@ -806,14 +681,12 @@ footer{background:var(--navy);padding:60px 0 28px;color:rgba(255,255,255,.52)}
 <section class="about" id="about">
   <div class="w">
     <div class="about-cols">
-      <!-- Left: text -->
       <div>
-        <div class="sect-eyebrow reveal">Who We Are</div>
-        <h2 class="about-h2 reveal reveal-delay-1">A law firm built<br>for <em>What's Next</em></h2>
-        <p class="about-p reveal reveal-delay-2">NVP Associates is not a traditional law firm. We work at the intersection of business strategy and legal advisory — helping companies win contracts, close transactions, protect intellectual property, and navigate complex regulatory environments.</p>
-        <p class="about-pull reveal reveal-delay-3">"We don't just address legal issues. We help you move forward with confidence."</p>
-        <p class="about-p reveal reveal-delay-3">Our team combines rigorous legal analysis with deep commercial understanding, delivering solutions that go beyond compliance to create real business value.</p>
-        <div class="about-tags reveal reveal-delay-4">
+        <h2 class="about-h2 rv in">A law firm built<br>for <em>What's Next</em></h2>
+        <p class="about-p rv in d1">NVP Associates works at the intersection of business strategy and legal advisory, helping companies win contracts, close transactions, protect intellectual property, and navigate complex regulatory environments.</p>
+        <p class="about-pull rv in d2">We don't just address legal issues. We help you move forward with confidence.</p>
+        <p class="about-p rv in d3">Our team combines rigorous legal analysis with deep commercial understanding, delivering solutions that go beyond compliance to create real business value for our clients.</p>
+        <div class="about-tags rv in d4">
           <span class="a-tag">Energy Transition</span>
           <span class="a-tag">Govt Procurement</span>
           <span class="a-tag">Corporate Structuring</span>
@@ -821,8 +694,7 @@ footer{background:var(--navy);padding:60px 0 28px;color:rgba(255,255,255,.52)}
           <span class="a-tag">Insolvency &amp; IBC</span>
         </div>
       </div>
-      <!-- Right: stat stack -->
-      <div class="stats-stack reveal reveal-delay-2">
+      <div class="stats-stack rv in d2">
         <div class="ss">
           <div class="ss-n">10+</div>
           <div class="ss-l">Years of Practice</div>
@@ -840,10 +712,8 @@ footer{background:var(--navy);padding:60px 0 28px;color:rgba(255,255,255,.52)}
         </div>
       </div>
     </div>
-    <div class="about-img-row reveal">
-      <img class="about-img"
-        src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=80"
-        alt="Modern legal advisory workspace">
+    <div class="about-img-row rv in">
+      <img class="about-img" src="https://picsum.photos/seed/legal-boardroom/1400/400" alt="Legal advisory workspace">
     </div>
   </div>
 </section>
@@ -851,22 +721,19 @@ footer{background:var(--navy);padding:60px 0 28px;color:rgba(255,255,255,.52)}
 <!-- APPROACH -->
 <section class="approach" id="approach">
   <div class="w">
-    <h2 class="approach-h2 reveal">HOW WE WORK</h2>
-    <div class="principles">
-      <div class="p-col reveal">
-        <span class="p-ghost">01</span>
+    <h2 class="approach-h2 rv in">HOW WE WORK</h2>
+    <div class="approach-cols rv in d1">
+      <div class="p-col">
         <div class="p-word">UNDERSTAND</div>
         <p class="p-desc">We begin with a detailed discussion to understand your business, sector, and specific objectives. Every engagement is tailored from the first conversation.</p>
       </div>
-      <div class="p-col reveal reveal-delay-1">
-        <span class="p-ghost">02</span>
+      <div class="p-col">
         <div class="p-word">ADVISE</div>
-        <p class="p-desc">Our team conducts thorough legal, regulatory, and commercial analysis before delivering practical, commercially-viable strategy — not just legal compliance.</p>
+        <p class="p-desc">Our team conducts thorough legal, regulatory, and commercial analysis before delivering practical, commercially-viable strategy beyond just legal compliance.</p>
       </div>
-      <div class="p-col reveal reveal-delay-2">
-        <span class="p-ghost">03</span>
+      <div class="p-col">
         <div class="p-word">EXECUTE</div>
-        <p class="p-desc">We work alongside you at every stage — from documentation and regulatory filings to negotiations, dispute resolution, and closing. We remain your partner beyond the transaction.</p>
+        <p class="p-desc">We work alongside you at every stage from documentation and regulatory filings to negotiations, dispute resolution, and closing. We remain your partner beyond the transaction.</p>
       </div>
     </div>
   </div>
@@ -875,60 +742,24 @@ footer{background:var(--navy);padding:60px 0 28px;color:rgba(255,255,255,.52)}
 <!-- TEAM -->
 <section class="team" id="team">
   <div class="w">
-    <div class="team-head reveal">
-      <h2 class="team-h2">THE PARTNERS</h2>
-      <a href="/team" class="view-all">Meet the full team <span class="a">→</span></a>
-    </div>
-    <div class="team-cards">
-      <div class="t-card reveal">
-        <div class="t-photo-wrap">
-          <img class="t-photo"
-            src="public/founder.jpeg"
-            alt="Vishwadeep Hooda — Founder & Managing Partner">
-          <div class="t-overlay">
-            <p class="t-bio">With over 10 years of diverse legal experience spanning real estate, corporate law, and strategic advisory. Completed title search reports in 11 states covering 40,000+ acres. Advises on M&amp;A, government procurement, RERA, and cross-border transactions.</p>
-            <a href="/team/vishwadeep-hooda" class="t-view-btn">
-              View Profile
-              <span class="t-view-box">→</span>
-            </a>
-          </div>
-        </div>
-        <div class="t-meta">
-          <div class="t-role">Founder &amp; Managing Partner</div>
-          <div class="t-name">VISHWADEEP HOODA</div>
-          <div class="t-tags">
-            <span class="t-tag">Real Estate</span>
-            <span class="t-tag">Corporate Law</span>
-            <span class="t-tag">M&amp;A</span>
-            <span class="t-tag">RERA</span>
-            <span class="t-tag">Govt Tender</span>
-          </div>
-        </div>
+    <div class="team-label rv in">The Founding Partner</div>
+    <h2 class="team-h2 rv in d1">VISHWADEEP HOODA</h2>
+    <div class="founder-card rv in d2">
+      <div class="fc-img">
+        <img src="public/founder.jpeg" alt="Vishwadeep Hooda - Founder and Managing Partner, NVP Associates">
       </div>
-      <div class="t-card reveal reveal-delay-2">
-        <div class="t-photo-wrap">
-          <img class="t-photo"
-            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80"
-            alt="Navin Kumar — Partner">
-          <div class="t-overlay">
-            <p class="t-bio">Over 12 years in litigation and white-collar crime matters. Deep expertise in PMLA, IBC proceedings, and complex commercial arbitration. Appeared before the Supreme Court, High Courts, NCLT, and NCLAT.</p>
-            <a href="/team/navin-kumar" class="t-view-btn">
-              View Profile
-              <span class="t-view-box">→</span>
-            </a>
-          </div>
+      <div class="fc-body">
+        <div class="fc-role">Founder &amp; Managing Partner</div>
+        <div class="fc-name">Vishwadeep Hooda</div>
+        <p class="fc-bio">With over 10 years of diverse legal experience spanning real estate, corporate law, and strategic advisory, Vishwadeep has completed title search reports across 11 Indian states covering 40,000+ acres. He advises corporate clients on M&amp;A, government procurement, RERA compliance, and cross-border transactions.</p>
+        <div class="fc-tags">
+          <span class="fc-tag">Real Estate</span>
+          <span class="fc-tag">Corporate Law</span>
+          <span class="fc-tag">M&amp;A</span>
+          <span class="fc-tag">RERA</span>
+          <span class="fc-tag">Govt Tender</span>
         </div>
-        <div class="t-meta">
-          <div class="t-role">Partner</div>
-          <div class="t-name">NAVIN KUMAR</div>
-          <div class="t-tags">
-            <span class="t-tag">PMLA</span>
-            <span class="t-tag">White Collar</span>
-            <span class="t-tag">IBC</span>
-            <span class="t-tag">Arbitration</span>
-            <span class="t-tag">Supreme Court</span>
-          </div>
-        </div>
+        <a href="mailto:vishwadeep.hooda@nvpassociates.in" class="fc-link">Contact Partner &#8594;</a>
       </div>
     </div>
   </div>
@@ -937,53 +768,41 @@ footer{background:var(--navy);padding:60px 0 28px;color:rgba(255,255,255,.52)}
 <!-- INSIGHTS -->
 <section class="insights" id="insights">
   <div class="w">
-    <div class="ins-head reveal">
+    <div class="ins-hd rv in">
       <h2 class="ins-h2">LEGAL INSIGHTS</h2>
-      <a href="/insights" class="view-all">View all articles <span class="a">→</span></a>
+      <a href="/insights" class="view-all-link">View all articles &#8594;</a>
     </div>
-    <div class="ins-layout reveal">
-      <!-- Featured article -->
-      <div class="ins-feat">
-        <div style="overflow:hidden">
-          <img class="ins-feat-img"
-            src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&q=80"
-            alt="Power transmission lines at sunset">
+    <div class="ins-layout rv in d1">
+      <div>
+        <div class="ins-feat-wrap">
+          <img class="ins-feat-img" src="https://picsum.photos/seed/energy-solar/800/320" alt="Renewable energy infrastructure">
         </div>
-        <div class="ins-feat-body">
-          <div class="ins-cat-tag">Energy Law</div>
-          <a href="#" class="ins-title-lg">Understanding Power Purchase Agreements in India's Renewable Energy Transition</a>
-          <p class="ins-dsc">As India accelerates toward its 500 GW renewable target, PPAs are becoming the cornerstone of project financing. Here is what developers and investors need to know about structuring bankable agreements.</p>
-          <div class="ins-meta">
-            <span>Vishwadeep Hooda</span>
-            <span>·</span>
-            <span>November 2026</span>
-            <span>·</span>
-            <span>8 min read</span>
-          </div>
+        <div class="ins-cat">Energy Law</div>
+        <a href="#" class="ins-title-lg">Understanding Power Purchase Agreements in India's Renewable Energy Transition</a>
+        <p class="ins-dsc">As India accelerates toward its 500 GW renewable target, PPAs are becoming the cornerstone of project financing. What developers and investors need to know about structuring bankable agreements.</p>
+        <div class="ins-meta">
+          <span>Vishwadeep Hooda</span>
+          <span>·</span>
+          <span>November 2026</span>
+          <span>·</span>
+          <span>8 min read</span>
         </div>
       </div>
-      <!-- Stacked cards -->
       <div class="ins-stack">
         <div class="ins-card">
-          <div>
-            <div class="ins-cat-tag">Corporate</div>
-            <a href="#" class="ins-card-title">IBC Amendments 2026: What Corporate Debtors Must Prepare For</a>
-          </div>
-          <div class="ins-card-meta">Navin Kumar &nbsp;·&nbsp; October 2026</div>
+          <div class="ins-cat">Corporate</div>
+          <a href="#" class="ins-card-title">IBC Amendments 2026: What Corporate Debtors Must Prepare For</a>
+          <div class="ins-card-meta">NVP Associates &nbsp;·&nbsp; October 2026</div>
         </div>
         <div class="ins-card">
-          <div>
-            <div class="ins-cat-tag">Advisory</div>
-            <a href="#" class="ins-card-title">Navigating Government Tender Requirements: A Practical Guide for Bidders</a>
-          </div>
-          <div class="ins-card-meta">NVP Associates &nbsp;·&nbsp; September 2026</div>
+          <div class="ins-cat">Advisory</div>
+          <a href="#" class="ins-card-title">Navigating Government Tender Requirements: A Practical Guide for Bidders</a>
+          <div class="ins-card-meta">Vishwadeep Hooda &nbsp;·&nbsp; September 2026</div>
         </div>
         <div class="ins-card">
-          <div>
-            <div class="ins-cat-tag">Real Estate</div>
-            <a href="#" class="ins-card-title">RERA Compliance for Developers: Common Pitfalls and How to Avoid Them</a>
-          </div>
-          <div class="ins-card-meta">Vishwadeep Hooda &nbsp;·&nbsp; August 2026</div>
+          <div class="ins-cat">Real Estate</div>
+          <a href="#" class="ins-card-title">RERA Compliance for Developers: Common Pitfalls and How to Avoid Them</a>
+          <div class="ins-card-meta">NVP Associates &nbsp;·&nbsp; August 2026</div>
         </div>
       </div>
     </div>
@@ -991,101 +810,97 @@ footer{background:var(--navy);padding:60px 0 28px;color:rgba(255,255,255,.52)}
 </section>
 
 <!-- CTA + FORM -->
-<section class="cta-form" id="cta">
+<section class="cta-band" id="cta">
   <div class="w">
     <div class="cta-cols">
-      <!-- Left: headline + contact info -->
-      <div class="reveal">
+      <div class="rv in">
         <div class="cta-label">Get in Touch</div>
         <h2 class="cta-h2">READY TO MOVE<br><em>FORWARD?</em></h2>
         <p class="cta-desc">Every engagement begins with a focused conversation about your goals. Tell us about your matter and we will respond within 24 hours.</p>
         <div class="cta-contacts">
-          <div class="cta-contact-row">
-            <span style="color:var(--copper);font-size:12px">Phone</span>
-            <a href="tel:+919999889977">+91 99998 89977</a>
+          <div class="cc-row">
+            <span class="cc-lbl">Phone</span>
+            <a href="tel:+919999889977" class="cc-val">+91 99998 89977</a>
           </div>
-          <div class="cta-contact-row">
-            <span style="color:var(--copper);font-size:12px">Email</span>
-            <a href="mailto:contactus@nvpassociates.in">contactus@nvpassociates.in</a>
+          <div class="cc-row">
+            <span class="cc-lbl">Email</span>
+            <a href="mailto:contactus@nvpassociates.in" class="cc-val">contactus@nvpassociates.in</a>
           </div>
-          <div class="cta-contact-row">
-            <span style="color:var(--copper);font-size:12px">Partner</span>
-            <a href="mailto:vishwadeep.hooda@nvpassociates.in">vishwadeep.hooda@nvpassociates.in</a>
+          <div class="cc-row">
+            <span class="cc-lbl">Partner Direct</span>
+            <a href="mailto:vishwadeep.hooda@nvpassociates.in" class="cc-val">vishwadeep.hooda@nvpassociates.in</a>
           </div>
         </div>
       </div>
-      <!-- Right: full form -->
-      <div class="reveal reveal-delay-2">
-        <form onsubmit="return false">
-          <div class="df-row">
-            <div class="dfg">
-              <input class="dfi" type="text" id="f-name" placeholder=" " autocomplete="name">
-              <label class="dfl" for="f-name">Your Name</label>
+      <div class="rv in d2">
+        <div class="cta-form-card">
+          <form onsubmit="return false">
+            <div class="fg-row fg" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div>
+                <label class="lbl" for="f-name">Your Name</label>
+                <input class="fi" type="text" id="f-name" autocomplete="name" placeholder="Rajan Mehta">
+              </div>
+              <div>
+                <label class="lbl" for="f-email">Email Address</label>
+                <input class="fi" type="email" id="f-email" autocomplete="email" placeholder="rajan@company.com">
+              </div>
             </div>
-            <div class="dfg">
-              <input class="dfi" type="email" id="f-email" placeholder=" " autocomplete="email">
-              <label class="dfl" for="f-email">Email Address</label>
+            <div class="fg">
+              <label class="lbl" for="f-phone">Phone Number</label>
+              <input class="fi" type="tel" id="f-phone" autocomplete="tel" placeholder="+91 98765 43210">
             </div>
-          </div>
-          <div class="dfg">
-            <input class="dfi" type="tel" id="f-phone" placeholder=" " autocomplete="tel">
-            <label class="dfl" for="f-phone">Phone Number</label>
-          </div>
-          <div class="dfg-sel">
-            <label class="df-sel-lbl" for="f-area">Practice Area</label>
-            <select class="dfsel" id="f-area">
-              <option value="" disabled selected>Select a practice area</option>
-              <option>Dispute Resolution</option>
-              <option>Corporate Advisory</option>
-              <option>Renewable Energy &amp; Power</option>
-              <option>Government Tender &amp; RFP</option>
-              <option>IPR Due Diligence</option>
-              <option>Real Estate &amp; Title</option>
-              <option>Insolvency &amp; IBC</option>
-              <option>Banking &amp; Finance</option>
-              <option>RERA &amp; Arbitration</option>
-              <option>Media &amp; Sports</option>
-              <option>Income Tax Prosecution</option>
-              <option>Technology &amp; Data Privacy</option>
-            </select>
-          </div>
-          <div class="dfg">
-            <textarea class="dfi dftarea" id="f-msg" placeholder=" "></textarea>
-            <label class="dfl" for="f-msg">Brief description of your matter</label>
-          </div>
-          <button class="df-submit" type="submit">
-            <span>Send Your Brief</span>
-            <span>→</span>
-          </button>
-          <p class="df-note">We treat all enquiries with strict confidentiality.</p>
-        </form>
+            <div class="fg">
+              <label class="lbl" for="f-area">Practice Area</label>
+              <select class="fi" id="f-area">
+                <option value="" disabled selected>Select a practice area</option>
+                <option>Dispute Resolution</option>
+                <option>Corporate Advisory</option>
+                <option>Renewable Energy &amp; Power</option>
+                <option>Government Tender &amp; RFP</option>
+                <option>IPR Due Diligence</option>
+                <option>Real Estate &amp; Title</option>
+                <option>Insolvency &amp; IBC</option>
+                <option>Banking &amp; Finance</option>
+                <option>RERA &amp; Arbitration</option>
+                <option>Media &amp; Sports</option>
+                <option>Income Tax Prosecution</option>
+                <option>Technology &amp; Data Privacy</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label class="lbl" for="f-msg">Brief description of your matter</label>
+              <textarea class="fi" id="f-msg" placeholder="Briefly describe what you need help with..."></textarea>
+            </div>
+            <button class="df-submit" type="submit">Send Your Brief &#8594;</button>
+            <p class="df-note">All enquiries are treated with strict confidentiality.</p>
+          </form>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT INFO -->
+<!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="w">
-    <div class="contact-label reveal">Our Offices</div>
-    <h2 class="contact-h2 reveal reveal-delay-1">GET IN TOUCH</h2>
-    <div class="c-cols reveal reveal-delay-2">
-      <div class="c-col">
-        <div class="c-label">Gurgaon</div>
+    <h2 class="contact-h rv in">OUR OFFICES</h2>
+    <div class="c-cols rv in d1">
+      <div>
+        <div class="c-lbl">Gurgaon</div>
         <div class="c-name">NVP Associates</div>
         <div class="c-addr">House No. 3597, Sector 23<br>Gurgaon, Haryana 122017</div>
         <a href="tel:+919999889977" class="c-link">+91 99998 89977</a>
       </div>
-      <div class="c-col">
-        <div class="c-label">New Delhi</div>
+      <div>
+        <div class="c-lbl">New Delhi</div>
         <div class="c-name">NVP Associates</div>
         <div class="c-addr">F-6, LGF, Jangpura Extension<br>New Delhi 110014</div>
       </div>
-      <div class="c-col">
-        <div class="c-label">Connect</div>
+      <div>
+        <div class="c-lbl">Connect</div>
         <a href="mailto:contactus@nvpassociates.in" class="c-link">contactus@nvpassociates.in</a>
         <a href="mailto:vishwadeep.hooda@nvpassociates.in" class="c-link">vishwadeep.hooda@nvpassociates.in</a>
-        <a href="http://www.nvpassociates.in" class="c-link">www.nvpassociates.in</a>
+        <a href="http://www.nvpassociates.in" class="c-link" target="_blank">www.nvpassociates.in</a>
       </div>
     </div>
   </div>
@@ -1098,7 +913,7 @@ footer{background:var(--navy);padding:60px 0 28px;color:rgba(255,255,255,.52)}
       <div>
         <img src="public/nvp-logo.jpeg" class="f-logo" alt="NVP Associates">
         <div class="f-tagline">Legal Insight. Lasting Impact.</div>
-        <p class="f-about">Advocates &amp; Legal Consultants — a corporate law firm with a focused, future-ready approach to legal advisory.</p>
+        <p class="f-about">Advocates &amp; Legal Consultants. A corporate law firm with a focused, future-ready approach to legal advisory.</p>
         <p class="f-sister">A sister firm of <a href="https://adwiselegal.in" target="_blank">Adwise Legal</a></p>
       </div>
       <div>
@@ -1109,18 +924,18 @@ footer{background:var(--navy);padding:60px 0 28px;color:rgba(255,255,255,.52)}
           <li><a href="#">Renewable Energy</a></li>
           <li><a href="#">IPR Due Diligence</a></li>
           <li><a href="#">Government Tender</a></li>
-          <li><a href="#">Real Estate</a></li>
-          <li><a href="#">View All</a></li>
+          <li><a href="#">Real Estate &amp; Title</a></li>
+          <li><a href="#practice">View All 12 Areas</a></li>
         </ul>
       </div>
       <div>
-        <div class="f-col-title">Firm</div>
+        <div class="f-col-title">The Firm</div>
         <ul class="f-links">
-          <li><a href="#">About Us</a></li>
-          <li><a href="#">Our Team</a></li>
-          <li><a href="#">Our Approach</a></li>
-          <li><a href="#">Legal Insights</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#team">Our Partner</a></li>
+          <li><a href="#approach">Our Approach</a></li>
+          <li><a href="#insights">Legal Insights</a></li>
+          <li><a href="#contact">Offices</a></li>
         </ul>
       </div>
       <div>
@@ -1147,27 +962,24 @@ footer{background:var(--navy);padding:60px 0 28px;color:rgba(255,255,255,.52)}
 </footer>
 
 <script>
-// ─── SCROLL REVEAL ───
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      revealObserver.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-// Mark elements already in view on load
+/* Scroll Reveal */
+const obs = new IntersectionObserver(
+  entries => entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target) } }),
+  { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+);
+document.querySelectorAll('.rv:not(.in)').forEach(el => obs.observe(el));
 window.addEventListener('load', () => {
-  document.querySelectorAll('.reveal').forEach(el => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) {
-      el.classList.add('visible');
-    }
+  document.querySelectorAll('.rv').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight * .95) el.classList.add('in');
   });
 });
+
+/* Carousel */
+const track = document.getElementById('carTrack');
+const cardW = () => track.querySelector('.sv-card').offsetWidth + 20; // card + gap
+document.getElementById('carNext').addEventListener('click', () => track.scrollBy({left: cardW()*3, behavior:'smooth'}));
+document.getElementById('carPrev').addEventListener('click', () => track.scrollBy({left: -cardW()*3, behavior:'smooth'}));
 </script>
 </body>
 </html>
