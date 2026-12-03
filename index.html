@@ -3,149 +3,92 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>NVP Associates - Design Previews</title>
+<title>NVP Associates — Design Previews</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{background:#060E1A;font-family:'Urbanist',sans-serif;color:#EEE9E1;min-height:100vh;display:flex;flex-direction:column}
-
-header{
-  border-bottom:1px solid rgba(255,255,255,.07);
-  padding:24px 48px;
-  display:flex;align-items:center;justify-content:space-between;
-}
+body{background:#F7F4EF;font-family:'Urbanist',sans-serif;color:#231F20;min-height:100vh;display:flex;flex-direction:column}
+header{background:rgba(247,244,239,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid #DDD8D0;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
 .logo{display:flex;align-items:center;gap:14px}
-.logo img{height:32px;width:auto;filter:brightness(0) invert(.8);display:block}
-.logo-text{font-size:12.5px;color:rgba(238,233,225,.4);font-weight:500;letter-spacing:.04em}
-.badge{
-  font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
-  padding:5px 12px;background:#8B5E3C;color:#fff;
-}
-
-main{flex:1;padding:64px 48px}
-.page-eyebrow{
-  font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
-  color:#C9A46A;margin-bottom:16px;
-  display:flex;align-items:center;gap:12px;
-}
-.page-eyebrow::before{content:'';width:28px;height:1px;background:#C9A46A}
-.page-title{
-  font-family:'Anton',sans-serif;
-  font-size:clamp(44px,6vw,80px);
-  letter-spacing:-.04em;line-height:.9;
-  color:#EEE9E1;margin-bottom:8px;
-}
-.page-sub{font-size:15px;color:rgba(238,233,225,.35);margin-bottom:56px;margin-top:12px}
-
-.versions{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1px;background:rgba(255,255,255,.07)}
-
-.v-card{
-  background:#060E1A;padding:32px 32px 36px;
-  text-decoration:none;color:inherit;
-  display:flex;flex-direction:column;gap:9px;
-  transition:background .2s;
-  position:relative;
-}
-.v-card:hover{background:#101C2C}
-.v-card.new::after{
-  content:'NEW';
-  position:absolute;top:20px;right:20px;
-  font-size:9px;font-weight:700;letter-spacing:.2em;
-  background:#8B5E3C;color:#fff;padding:3px 8px;
-}
+.logo img{height:34px;width:auto;mix-blend-mode:multiply}
+.logo-text{font-size:12.5px;color:#8A8278;font-weight:500;letter-spacing:.03em}
+.badge{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;background:#255279;color:#fff}
+main{flex:1;padding:60px 48px}
+.page-eyebrow{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#8B5E3C;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.page-eyebrow::before{content:'';width:24px;height:1.5px;background:#8B5E3C}
+.page-title{font-family:'Anton',sans-serif;font-size:clamp(44px,6vw,76px);letter-spacing:-.04em;line-height:.91;color:#231F20;margin-bottom:10px}
+.page-sub{font-size:15px;color:#8A8278;margin-bottom:52px;margin-top:12px}
+.versions{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.v-card{background:#fff;border:1px solid #DDD8D0;padding:28px 28px 32px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s;position:relative}
+.v-card:hover{border-color:#255279;transform:translateY(-2px)}
+.v-card.new::after{content:'NEW';position:absolute;top:16px;right:16px;font-size:9px;font-weight:700;letter-spacing:.2em;background:#255279;color:#fff;padding:3px 8px}
 .v-ver{font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8B5E3C}
-.v-name{font-size:19px;font-weight:700;color:#EEE9E1;letter-spacing:-.01em;line-height:1.15}
-.v-desc{font-size:13px;color:rgba(238,233,225,.38);line-height:1.6;flex:1}
-.v-cta{
-  display:inline-flex;align-items:center;gap:10px;margin-top:12px;
-  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:#C9A46A;transition:gap .2s;
-}
-.v-card:hover .v-cta{gap:16px}
-
-footer{
-  border-top:1px solid rgba(255,255,255,.07);
-  padding:20px 48px;
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:12px;color:rgba(238,233,225,.22);
-}
+.v-name{font-size:18px;font-weight:700;color:#231F20;letter-spacing:-.01em;line-height:1.2}
+.v-desc{font-size:13px;color:#8A8278;line-height:1.6;flex:1}
+.v-cta{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#255279;transition:gap .18s}
+.v-card:hover .v-cta{gap:14px}
+footer{border-top:1px solid #DDD8D0;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8A8278}
 footer a{color:#8B5E3C}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">
-    <img src="public/nvp-logo.jpeg" alt="NVP Associates">
-    <span class="logo-text">NVP Associates - Design Previews</span>
-  </div>
+  <div class="logo"><img src="public/nvp-logo.jpeg" alt="NVP Associates"><span class="logo-text">NVP Associates — Design Previews</span></div>
   <span class="badge">Client Preview</span>
 </header>
-
 <main>
   <div class="page-eyebrow">Website Design Previews</div>
   <h1 class="page-title">SELECT A<br>VERSION</h1>
-  <p class="page-sub">All versions use real content. Click to open the full preview.</p>
-
+  <p class="page-sub">All versions use real content. Click any card to open the full preview.</p>
   <div class="versions">
-
-    <a href="PREVIEW-V8.html" class="v-card new">
-      <div class="v-ver">Version 8 - Latest</div>
-      <div class="v-name">Dark Premium<br>with Hero Video</div>
-      <div class="v-desc">Full-screen city night video hero. Bottom-left text roll-up animation. Full-bleed about photo. Vertical approach steps. Asymmetric team. Working video background. Zero AI-slop patterns.</div>
+    <a href="PREVIEW-V9.html" class="v-card new">
+      <div class="v-ver">Version 9 — Latest</div>
+      <div class="v-name">Cream Theme + Card Carousel + Glass Nav</div>
+      <div class="v-desc">Cream/ivory light theme throughout. Glassmorphic navbar. Practice area scrollable card carousel with arrows. City video showcase band. Full-bleed about photo. Working footer logo. All original brand colors.</div>
       <div class="v-cta">Open Preview &#8594;</div>
     </a>
-
+    <a href="PREVIEW-V8.html" class="v-card">
+      <div class="v-ver">Version 8</div>
+      <div class="v-name">Dark Premium + Video Hero</div>
+      <div class="v-desc">Full-screen city night video hero. Bottom-left text roll-up animation. Full-bleed about photo. Vertical approach steps.</div>
+      <div class="v-cta">Open Preview &#8594;</div>
+    </a>
     <a href="PREVIEW-V7.html" class="v-card">
       <div class="v-ver">Version 7</div>
       <div class="v-name">Editorial Minimal</div>
-      <div class="v-desc">Outline-stroke headline, indexed practice list, asymmetric team grid, copper CTA band. Cream/midnight palette.</div>
+      <div class="v-desc">Outline-stroke headline, indexed practice list, asymmetric team grid, copper CTA band.</div>
       <div class="v-cta">Open Preview &#8594;</div>
     </a>
-
     <a href="PREVIEW-V6.html" class="v-card">
       <div class="v-ver">Version 6</div>
-      <div class="v-name">V3 Palette<br>+ Real Content</div>
+      <div class="v-name">V3 Palette + Real Content</div>
       <div class="v-desc">Ivory/Midnight/Navy palette. All real data, founder photo, consultation form in hero.</div>
       <div class="v-cta">Open Preview &#8594;</div>
     </a>
-
     <a href="PREVIEW-V5.html" class="v-card">
       <div class="v-ver">Version 5</div>
-      <div class="v-name">Service Cards<br>+ Form</div>
+      <div class="v-name">Service Cards + Form</div>
       <div class="v-desc">2x2 service card grid, inline consultation form in hero. Dark navy palette with copper accents.</div>
       <div class="v-cta">Open Preview &#8594;</div>
     </a>
-
-    <a href="PREVIEW-V4.html" class="v-card">
-      <div class="v-ver">Version 4</div>
-      <div class="v-name">Editorial Table</div>
-      <div class="v-desc">Minimal editorial style. Practice areas as a clean table, two-column about with pull quotes.</div>
-      <div class="v-cta">Open Preview &#8594;</div>
-    </a>
-
     <a href="PREVIEW-V3.html" class="v-card">
       <div class="v-ver">Version 3</div>
       <div class="v-name">Marquee Strip</div>
-      <div class="v-desc">Full-width typographic hero, animated marquee expertise strip, hover-row practice table.</div>
+      <div class="v-desc">Full-width typographic hero, animated marquee, hover-row practice table.</div>
       <div class="v-cta">Open Preview &#8594;</div>
     </a>
-
     <a href="PREVIEW.html" class="v-card">
-      <div class="v-ver">Version 1 - Original</div>
+      <div class="v-ver">Version 1 — Original</div>
       <div class="v-name">Classic Split Hero</div>
       <div class="v-desc">Traditional two-column hero, cream/navy/copper palette, card grid, numbered approach steps.</div>
       <div class="v-cta">Open Preview &#8594;</div>
     </a>
-
   </div>
 </main>
-
 <footer>
-  <span>NVP Associates - Advocates &amp; Legal Consultants</span>
+  <span>NVP Associates — Advocates &amp; Legal Consultants</span>
   <a href="mailto:contactus@nvpassociates.in">contactus@nvpassociates.in</a>
 </footer>
-
 </body>
 </html>
