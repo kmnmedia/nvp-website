@@ -347,7 +347,8 @@ nav.s .nav-mob span{background:var(--ink)}
 /* ── HERO STATS BAR ────────────────────────────────────── */
 .hero-stats-bar{
   position:relative;z-index:20;
-  border-top:1px solid rgba(247,244,239,0.1);
+  background:rgba(10,18,30,0.92);
+  border-top:1px solid rgba(247,244,239,0.12);
   display:flex;
   opacity:0;transition:opacity .65s .72s var(--ease-out);
 }
@@ -725,7 +726,7 @@ nav.s .nav-mob span{background:var(--ink)}
 
 /* ── CONTACT ──────────────────────────────────────────── */
 .contact{background:var(--nk);padding-block:100px}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:80px;align-items:start}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:80px;align-items:center}
 .contact-h{
   font-family:'Cormorant Garamond',serif;
   font-size:clamp(42px,4.8vw,74px);font-weight:500;
@@ -787,7 +788,7 @@ nav.s .nav-mob span{background:var(--ink)}
 /* ── FOOTER ───────────────────────────────────────────── */
 footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.06);padding-block:64px}
 .f-top{
-  display:grid;grid-template-columns:200px 1fr 1fr 160px;
+  display:grid;grid-template-columns:1fr 1fr 1fr 1fr;
   column-gap:32px;margin-bottom:28px;
 }
 .f-logo{
@@ -814,8 +815,8 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.06);padding-
 .f-links a:hover{color:var(--cr)}
 .f-bottom{
   border-top:1px solid rgba(247,244,239,0.07);
-  padding-top:16px;display:flex;justify-content:center;
-  align-items:center;flex-wrap:wrap;gap:24px;
+  padding-top:16px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:8px;
 }
 .f-copy,.f-reg{font-family:'Jost',sans-serif;font-size:12px;color:rgba(247,244,239,0.2);letter-spacing:0.04em}
 
