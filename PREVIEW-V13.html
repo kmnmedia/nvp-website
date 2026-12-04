@@ -388,7 +388,7 @@ nav.s .nav-mob span{background:var(--ink)}
 @keyframes trustScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ── MATTERS ──────────────────────────────────────────── */
-.matters{background:var(--nv);padding-block:88px}
+.matters{background:var(--cr);padding-block:88px}
 .matters-top{
   display:flex;justify-content:space-between;align-items:flex-end;
   margin-bottom:52px;
@@ -397,27 +397,28 @@ nav.s .nav-mob span{background:var(--ink)}
   font-family:'Cormorant Garamond',serif;
   font-size:clamp(32px,4vw,54px);font-weight:500;
   line-height:1.05;letter-spacing:-0.015em;
-  color:var(--cr);
+  color:var(--ink);
 }
+.matters-h em{font-style:italic;font-weight:300;color:rgba(35,31,32,.3)}
 .matters-note{
   font-family:'Jost',sans-serif;
   font-size:11.5px;font-weight:400;letter-spacing:0.03em;
-  color:rgba(247,244,239,0.28);
+  color:var(--mu);
   max-width:28ch;text-align:right;line-height:1.65;
 }
 .matters-grid{
   display:grid;grid-template-columns:repeat(3,1fr);
-  gap:1px;background:rgba(247,244,239,0.07);
+  gap:2px;background:rgba(35,31,32,0.07);
 }
 .matter{
   background:var(--nk);padding:40px 36px;
-  transition:background .2s ease;
+  transition:background .22s ease;
 }
-.matter:hover{background:rgba(37,82,121,.16)}
+.matter:hover{background:#1a2f42}
 .matter-label{
   font-family:'Jost',sans-serif;
   font-size:9.5px;font-weight:600;letter-spacing:0.26em;text-transform:uppercase;
-  color:var(--cu);margin-bottom:16px;
+  color:var(--cu-lt);margin-bottom:16px;
 }
 .matter-title{
   font-family:'Cormorant Garamond',serif;
@@ -428,12 +429,12 @@ nav.s .nav-mob span{background:var(--ink)}
 .matter-desc{
   font-family:'Jost',sans-serif;
   font-size:14px;font-weight:300;line-height:1.72;
-  color:rgba(247,244,239,0.48);
+  color:rgba(247,244,239,0.52);
 }
 .matter-val{
   font-family:'Cormorant Garamond',serif;
   font-size:14px;font-weight:400;font-style:italic;
-  color:var(--cu);margin-top:20px;
+  color:var(--cu-lt);margin-top:20px;
 }
 
 /* ── PRACTICE AREAS ───────────────────────────────────── */
@@ -1012,7 +1013,7 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.06);padding:
 <section class="matters" id="matters">
   <div class="w">
     <div class="matters-top rv">
-      <h2 class="matters-h">Representative<br><em style="font-style:italic;color:rgba(247,244,239,.4)">Work.</em></h2>
+      <h2 class="matters-h">Representative<br><em>Work.</em></h2>
       <p class="matters-note rv d1">Client names withheld as required under Bar Council of India professional rules.</p>
     </div>
     <div class="matters-grid">
