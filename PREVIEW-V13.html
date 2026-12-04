@@ -173,8 +173,9 @@ nav.s .nav-mob span{background:var(--ink)}
   height:100dvh;
   min-height:620px;
   overflow:hidden;
-  display:grid;
-  grid-template-rows:1fr auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
   padding-top:72px;
 }
 /* Video background */
@@ -344,11 +345,10 @@ nav.s .nav-mob span{background:var(--ink)}
   margin-top:12px;line-height:1.6;
 }
 
-/* ── HERO STATS BAR ────────────────────────────────────── */
+/* ── HERO STATS BAR — outside .hero so overflow:hidden never clips labels ── */
 .hero-stats-bar{
-  position:relative;z-index:20;
-  background:rgba(10,18,30,0.92);
-  border-top:1px solid rgba(247,244,239,0.12);
+  background:var(--nk);
+  border-top:1px solid rgba(247,244,239,0.08);
   display:flex;
   opacity:0;transition:opacity .65s .72s var(--ease-out);
 }
@@ -361,34 +361,13 @@ nav.s .nav-mob span{background:var(--ink)}
 .hstat-n{
   font-family:'Jost',sans-serif;
   font-size:clamp(22px,2.4vw,32px);font-weight:300;
-  letter-spacing:0.04em;line-height:1;
-  color:#F7F4EF;
+  letter-spacing:0.04em;line-height:1;color:#F7F4EF;
 }
 .hstat-l{
   font-family:'Jost',sans-serif;
   font-size:9px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;
-  color:rgba(247,244,239,0.38);margin-top:6px;
+  color:rgba(247,244,239,0.42);margin-top:6px;
 }
-
-/* Scroll indicator */
-.hero-scroll{
-  position:absolute;bottom:88px;left:80px;z-index:2;
-  display:flex;align-items:center;gap:10px;
-  font-family:'Jost',sans-serif;font-size:9.5px;font-weight:500;
-  letter-spacing:0.22em;text-transform:uppercase;color:rgba(247,244,239,0.3);
-  opacity:0;transition:opacity .6s .9s var(--ease-out);
-}
-.hero-scroll.in{opacity:1}
-.hero-scroll-line{
-  width:32px;height:1px;background:rgba(247,244,239,0.2);
-  position:relative;overflow:hidden;
-}
-.hero-scroll-line::after{
-  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
-  background:var(--cu);
-  animation:scrollLine 2.2s var(--ease-in-out) infinite 1.2s;
-}
-@keyframes scrollLine{0%{left:-100%}50%{left:0}100%{left:100%}}
 
 /* ── TRUST STRIP ───────────────────────────────────────── */
 .trust{
@@ -409,7 +388,7 @@ nav.s .nav-mob span{background:var(--ink)}
 @keyframes trustScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ── MATTERS ──────────────────────────────────────────── */
-.matters{background:var(--nk);padding-block:88px}
+.matters{background:var(--nv);padding-block:88px}
 .matters-top{
   display:flex;justify-content:space-between;align-items:flex-end;
   margin-bottom:52px;
@@ -490,10 +469,10 @@ nav.s .nav-mob span{background:var(--ink)}
 }
 .prac-card{
   background:#fff;padding:32px 28px;
-  transition:background .22s ease;
+  transition:background .22s ease,box-shadow .22s ease,transform .18s var(--ease-out);
   display:block;text-decoration:none;color:inherit;
 }
-.prac-card:hover{background:var(--nk)}
+.prac-card:hover{background:var(--nk);transform:translateY(-2px);box-shadow:inset 0 3px 0 var(--cu),0 8px 24px rgba(0,0,0,0.12)}
 .prac-card-num{
   font-family:'Jost',sans-serif;font-size:10px;font-weight:600;
   letter-spacing:0.16em;text-transform:uppercase;color:var(--cu);
@@ -782,11 +761,11 @@ nav.s .nav-mob span{background:var(--ink)}
   display:inline-flex;align-items:center;gap:10px;
   transition:background .2s ease,color .2s ease,transform .15s ease;
 }
-.f-submit:hover{background:var(--cu);color:var(--cr)}
+.f-submit:hover{background:var(--cu);color:var(--cr);transform:translateY(-1px)}
 .f-submit:active{transform:scale(0.97)}
 
 /* ── FOOTER ───────────────────────────────────────────── */
-footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.06);padding-block:64px}
+footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.06);padding:52px 0 32px}
 .f-top{
   display:grid;grid-template-columns:1fr 1fr 1fr 1fr;
   column-gap:32px;margin-bottom:28px;
@@ -963,21 +942,15 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.06);padding-
     </div>
   </div>
 
-  <!-- Stats bar at bottom of hero -->
-  <div class="hero-stats-bar" id="hStat">
-    <div class="hstat"><div class="hstat-n">12</div><div class="hstat-l">Practice Areas</div></div>
-    <div class="hstat"><div class="hstat-n">11</div><div class="hstat-l">Indian States</div></div>
-    <div class="hstat"><div class="hstat-n">10+</div><div class="hstat-l">Years in Practice</div></div>
-    <div class="hstat"><div class="hstat-n">40K+</div><div class="hstat-l">Acres in Title Work</div></div>
-  </div>
-
-  <!-- Scroll indicator -->
-  <div class="hero-scroll" id="hScroll">
-    <div class="hero-scroll-line"></div>
-    Scroll
-  </div>
 </section>
 
+<!-- STATS BAR — outside .hero, never clipped by overflow:hidden -->
+<div class="hero-stats-bar" id="hStat">
+  <div class="hstat"><div class="hstat-n">12</div><div class="hstat-l">Practice Areas</div></div>
+  <div class="hstat"><div class="hstat-n">11</div><div class="hstat-l">Indian States</div></div>
+  <div class="hstat"><div class="hstat-n">10+</div><div class="hstat-l">Years in Practice</div></div>
+  <div class="hstat"><div class="hstat-n">40K+</div><div class="hstat-l">Acres in Title Work</div></div>
+</div>
 <!-- TRUST STRIP -->
 <div class="trust" aria-hidden="true">
   <div class="trust-track">
@@ -1396,7 +1369,6 @@ document.addEventListener('click',e => {
     {id:'hSub', delay:380},
     {id:'hCta', delay:530},
     {id:'hStat',delay:680},
-    {id:'hScroll',delay:900},
   ];
   items.forEach(({id,delay}) => {
     setTimeout(() => document.getElementById(id)?.classList.add('in'), delay);
