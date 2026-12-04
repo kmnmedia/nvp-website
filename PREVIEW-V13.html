@@ -79,7 +79,7 @@ nav.s{
 }
 
 .nav-logo{
-  height:36px;width:auto;flex-shrink:0;margin-right:48px;
+  height:46px;width:auto;flex-shrink:0;margin-right:48px;
   transition:filter .3s ease,mix-blend-mode .3s ease;
 }
 /* Logo on dark hero */
@@ -200,7 +200,7 @@ nav.s .nav-mob span{background:var(--ink)}
   align-items:center;
   max-width:1300px;width:100%;
   margin:0 auto;
-  padding:48px 80px;
+  padding:48px 56px;
   gap:48px;
 }
 
@@ -219,13 +219,13 @@ nav.s .nav-mob span{background:var(--ink)}
 
 .hero-h1{
   font-family:'Cormorant Garamond',serif;
-  font-size:clamp(46px,5.4vw,82px);
-  font-weight:500;
-  line-height:1.04;
-  letter-spacing:-0.015em;
+  font-size:clamp(52px,6.4vw,96px);
+  font-weight:300;
+  line-height:0.96;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
   color:#F7F4EF;
-  text-wrap:balance;
-  margin-bottom:22px;
+  margin-bottom:28px;
   font-optical-sizing:auto;
   opacity:0;transform:translateY(18px);
   transition:opacity .85s .18s var(--ease-out),transform .85s .18s var(--ease-out);
@@ -361,15 +361,15 @@ nav.s .nav-mob span{background:var(--ink)}
 }
 .hstat:last-child{border-right:none}
 .hstat-n{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(24px,2.8vw,38px);font-weight:500;
-  letter-spacing:-0.02em;line-height:1;
+  font-family:'Jost',sans-serif;
+  font-size:clamp(22px,2.4vw,32px);font-weight:300;
+  letter-spacing:0.04em;line-height:1;
   color:#F7F4EF;
 }
 .hstat-l{
   font-family:'Jost',sans-serif;
-  font-size:9.5px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;
-  color:rgba(247,244,239,0.3);margin-top:5px;
+  font-size:9px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;
+  color:rgba(247,244,239,0.38);margin-top:6px;
 }
 
 /* Scroll indicator */
@@ -393,16 +393,21 @@ nav.s .nav-mob span{background:var(--ink)}
 @keyframes scrollLine{0%{left:-100%}50%{left:0}100%{left:100%}}
 
 /* ── TRUST STRIP ───────────────────────────────────────── */
-.trust{background:var(--nk);overflow:hidden;border-top:1px solid rgba(247,244,239,.06)}
+.trust{
+  position:relative;z-index:10;
+  background:var(--nk);overflow:hidden;
+  border-top:1px solid var(--cu);
+  border-bottom:1px solid rgba(247,244,239,0.08);
+}
 .trust-track{display:flex;white-space:nowrap;width:max-content;animation:trustScroll 55s linear infinite}
 .trust-track:hover{animation-play-state:paused}
 .trust-item{
-  font-family:'Jost',sans-serif;font-size:10px;font-weight:500;
-  letter-spacing:0.22em;text-transform:uppercase;
-  color:rgba(247,244,239,.26);padding:16px 24px;display:inline-block;
+  font-family:'Jost',sans-serif;font-size:13px;font-weight:400;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(247,244,239,.55);padding:20px 28px;display:inline-block;
 }
-.trust-sep{color:rgba(247,244,239,.1);padding:16px 0;display:inline-block;font-size:10px}
-.trust-item.cu{color:var(--cu);font-weight:600}
+.trust-sep{color:rgba(247,244,239,.18);padding:20px 0;display:inline-block;font-size:13px}
+.trust-item.cu{color:var(--cu-lt);font-weight:600}
 @keyframes trustScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ── MATTERS ──────────────────────────────────────────── */
@@ -914,9 +919,9 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.06);padding-
   <div class="hero-body">
     <div class="hero-l">
       <div class="hero-eyebrow" id="hEy">New Delhi &middot; Gurgaon &middot; Chandigarh</div>
-      <h1 class="hero-h1" id="hH1">Advising on<br>India's most <em>complex</em><br>transactions.</h1>
+      <h1 class="hero-h1" id="hH1">Strategic<br>Legal<br>Solutions.</h1>
       <div class="hero-rule" id="hRule"></div>
-      <p class="hero-sub" id="hSub">NVP Associates is a full-service corporate law firm. Twelve practice areas. Eleven states. One principle: your interests, uncompromised.</p>
+      <p class="hero-sub" id="hSub">A corporate law firm built for the complexity of modern business. Energy transition, government procurement, complex transactions, and commercial disputes.</p>
       <div class="hero-ctas" id="hCta">
         <a href="#contact" class="btn-lt">Schedule a Consultation</a>
         <a href="#practice" class="btn-outline">Our Expertise</a>
@@ -1094,7 +1099,7 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.06);padding-
   <div class="w">
     <div class="about-grid">
       <div class="about-photo-col rv">
-        <img src="public/founder.jpeg" alt="Vishwadeep Hooda, Founder &amp; Managing Partner" class="about-founder-img"/>
+        <img src="public/founder.jpeg" alt="" class="about-founder-img" style="display:none"/>
         <div class="about-info-box">
           <div class="about-info-box-label">The Firm</div>
           <div class="about-info-box-name">NVP<br>Associates</div>
