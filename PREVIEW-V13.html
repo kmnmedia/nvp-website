@@ -197,7 +197,7 @@ nav.s .nav-mob span{background:var(--ink)}
   position:relative;z-index:2;
   display:grid;
   grid-template-columns:1fr 390px;
-  align-items:center;
+  align-items:start;
   max-width:1300px;width:100%;
   margin:0 auto;
   padding:48px 56px;
@@ -219,22 +219,19 @@ nav.s .nav-mob span{background:var(--ink)}
 
 .hero-h1{
   font-family:'Cormorant Garamond',serif;
-  font-size:clamp(52px,6.4vw,96px);
-  font-weight:300;
-  line-height:0.96;
-  letter-spacing:0.06em;
-  text-transform:uppercase;
+  font-size:clamp(46px,5.4vw,82px);
+  font-weight:500;
+  line-height:1.04;
+  letter-spacing:-0.015em;
   color:#F7F4EF;
-  margin-bottom:28px;
+  text-wrap:balance;
+  margin-bottom:22px;
   font-optical-sizing:auto;
   opacity:0;transform:translateY(18px);
   transition:opacity .85s .18s var(--ease-out),transform .85s .18s var(--ease-out);
 }
 .hero-h1.in{opacity:1;transform:none}
-.hero-h1 em{
-  font-style:italic;font-weight:400;
-  color:var(--cu-lt);
-}
+.hero-h1 em{font-style:italic;font-weight:400;color:var(--cu-lt)}
 
 .hero-rule{
   width:40px;height:1.5px;
@@ -349,7 +346,7 @@ nav.s .nav-mob span{background:var(--ink)}
 
 /* ── HERO STATS BAR ────────────────────────────────────── */
 .hero-stats-bar{
-  position:relative;z-index:2;
+  position:relative;z-index:20;
   border-top:1px solid rgba(247,244,239,0.1);
   display:flex;
   opacity:0;transition:opacity .65s .72s var(--ease-out);
@@ -394,7 +391,7 @@ nav.s .nav-mob span{background:var(--ink)}
 
 /* ── TRUST STRIP ───────────────────────────────────────── */
 .trust{
-  position:relative;z-index:10;
+  position:relative;z-index:5;
   background:var(--nk);overflow:hidden;
   border-top:1px solid var(--cu);
   border-bottom:1px solid rgba(247,244,239,0.08);
@@ -791,16 +788,16 @@ nav.s .nav-mob span{background:var(--ink)}
 footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.06);padding-block:64px}
 .f-top{
   display:grid;grid-template-columns:200px 1fr 1fr 160px;
-  column-gap:48px;margin-bottom:48px;
+  column-gap:32px;margin-bottom:28px;
 }
 .f-logo{
-  height:30px;width:auto;display:block;
+  height:42px;width:auto;display:block;
   mix-blend-mode:screen;opacity:.8;
   margin-bottom:14px;
 }
 .f-tagline{
   font-family:'Cormorant Garamond',serif;
-  font-size:14px;font-style:italic;font-weight:400;
+  font-size:17px;font-style:italic;font-weight:400;
   line-height:1.5;color:rgba(247,244,239,0.3);
   max-width:14ch;margin-bottom:16px;
 }
@@ -808,23 +805,23 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.06);padding-
 .fc-links a{font-family:'Jost',sans-serif;font-size:12.5px;font-weight:300;color:rgba(247,244,239,0.42);transition:color .15s ease}
 .fc-links a:hover{color:var(--cr)}
 .f-col-h{
-  font-family:'Jost',sans-serif;font-size:9.5px;font-weight:600;
-  letter-spacing:0.26em;text-transform:uppercase;color:var(--cu);
+  font-family:'Jost',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:0.22em;text-transform:uppercase;color:var(--cu);
   margin-bottom:16px;
 }
 .f-links{display:flex;flex-direction:column;gap:9px}
-.f-links a{font-family:'Jost',sans-serif;font-size:12.5px;font-weight:300;color:rgba(247,244,239,0.42);transition:color .15s ease}
+.f-links a{font-family:'Jost',sans-serif;font-size:14px;font-weight:300;color:rgba(247,244,239,0.42);transition:color .15s ease}
 .f-links a:hover{color:var(--cr)}
 .f-bottom{
   border-top:1px solid rgba(247,244,239,0.07);
-  padding-top:24px;display:flex;justify-content:space-between;
-  align-items:center;flex-wrap:wrap;gap:8px;
+  padding-top:16px;display:flex;justify-content:center;
+  align-items:center;flex-wrap:wrap;gap:24px;
 }
-.f-copy,.f-reg{font-family:'Jost',sans-serif;font-size:11px;color:rgba(247,244,239,0.2);letter-spacing:0.04em}
+.f-copy,.f-reg{font-family:'Jost',sans-serif;font-size:12px;color:rgba(247,244,239,0.2);letter-spacing:0.04em}
 
 /* Bar Council notice */
 .notice{background:var(--nk);border-top:1px solid rgba(247,244,239,0.04);padding:14px 0}
-.notice p{font-family:'Jost',sans-serif;font-size:11px;line-height:1.72;color:rgba(247,244,239,0.18);letter-spacing:0.01em}
+.notice p{font-family:'Jost',sans-serif;font-size:11px;line-height:1.72;color:rgba(247,244,239,0.18);letter-spacing:0.01em;text-align:center}
 
 /* ── RESPONSIVE ─────────────────────────────────────── */
 @media(max-width:1200px){
