@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>About — NVP Associates</title>
+<meta name="description" content="NVP Associates is a New Delhi-based full-service law firm founded in 2014, advising clients across 12 practice areas in 11 Indian states."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--cr);color:var(--ink);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+:root{
+  --cr:#F7F4EF;--nv:#255279;--nk:#0E1A27;
+  --ink:#231F20;--body:#3D3936;--mu:#8A8278;
+  --cu:#8B5E3C;--hr:rgba(35,31,32,0.1);
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+}
+
+.serif{font-family:'Cormorant Garamond',serif}
+.w{max-width:1300px;margin:0 auto;padding-inline:80px}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(20px);transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out)}
+.rv.d1{transition-delay:100ms}.rv.d2{transition-delay:200ms}.rv.d3{transition-delay:300ms}.rv.d4{transition-delay:400ms}
+.rv.in{opacity:1;transform:none}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:72px;transition:background .4s,border-color .4s}
+nav.s{background:rgba(247,244,239,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--hr)}
+.nav-in{height:72px;display:flex;align-items:center;justify-content:space-between;max-width:1300px;margin:0 auto;padding-inline:80px}
+.nav-logo{height:34px;width:auto;mix-blend-mode:multiply;flex-shrink:0}
+.nav-links{display:flex;list-style:none;align-items:center;gap:0;flex:1;justify-content:center}
+.nav-links a{font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--body);padding:0 20px;line-height:72px;display:block;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:20px;right:20px;height:1.5px;background:var(--cu);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--ink)}
+.nav-links a.active::after{transform:scaleX(1)}
+.nav-cta{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--nk);color:var(--cr);height:42px;padding:0 28px;display:inline-flex;align-items:center;transition:background .2s;flex-shrink:0}
+.nav-cta:hover{background:var(--cu)}
+
+/* hero */
+.hero{padding-top:72px;background:var(--cr);border-bottom:1px solid var(--hr)}
+.hero-inner{padding:80px 0 72px}
+.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--cu);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.eyebrow::before{content:'';width:28px;height:1.5px;background:var(--cu)}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5.5vw,72px);font-weight:600;line-height:1.08;letter-spacing:-.02em;color:var(--ink);max-width:720px}
+.hero-sub{margin-top:20px;font-size:15px;color:var(--mu);max-width:480px}
+
+/* story */
+.story{padding:88px 0}
+.story-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+.firm-card{background:var(--nk);color:var(--cr);padding:44px 40px}
+.firm-card-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#fff;margin-bottom:8px}
+.firm-card-est{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,244,239,.5);margin-bottom:32px}
+.firm-card-row{display:flex;flex-direction:column;gap:4px;padding:18px 0;border-top:1px solid rgba(247,244,239,.1)}
+.firm-card-row:last-child{border-bottom:1px solid rgba(247,244,239,.1)}
+.firm-card-label{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,244,239,.4)}
+.firm-card-val{font-size:14px;color:rgba(247,244,239,.85)}
+
+.story-text p{font-size:17px;color:var(--body);line-height:1.75;margin-bottom:20px}
+.story-text p:last-child{margin-bottom:0}
+blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.4vw,28px);font-style:italic;font-weight:500;line-height:1.45;color:var(--ink);border-left:2.5px solid var(--cu);padding-left:28px;margin:32px 0}
+
+/* stats */
+.stats{padding:52px 0;border-top:1px solid var(--hr);border-bottom:1px solid var(--hr)}
+.stats-row{display:flex;justify-content:center;gap:0}
+.stat{flex:1;text-align:center;padding:20px 0;border-right:1px solid var(--hr)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5vw,64px);font-weight:600;color:var(--nk);line-height:1}
+.stat-label{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);margin-top:8px}
+
+/* approach */
+#approach{background:var(--nk);padding:88px 0}
+.approach-eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,244,239,.4);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.approach-eyebrow::before{content:'';width:28px;height:1.5px;background:rgba(247,244,239,.3)}
+.approach-h{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,4.5vw,58px);font-weight:600;color:var(--cr);line-height:1.1;margin-bottom:64px}
+.approach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-left:1px solid rgba(247,244,239,.1)}
+.approach-col{padding:36px 32px;border-right:1px solid rgba(247,244,239,.1)}
+.approach-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:400;color:rgba(247,244,239,.18);margin-bottom:20px;line-height:1}
+.approach-title{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cr);margin-bottom:12px}
+.approach-desc{font-size:14px;color:rgba(247,244,239,.55);line-height:1.65}
+
+/* offices */
+.offices{padding:88px 0}
+.offices-h{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,3.5vw,46px);font-weight:600;color:var(--ink);margin-bottom:52px}
+.offices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--hr)}
+.office-card{padding:40px 36px;border-right:1px solid var(--hr)}
+.office-card:last-child{border-right:none}
+.office-city{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cu);margin-bottom:16px}
+.office-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--ink);margin-bottom:14px}
+.office-addr{font-size:14px;color:var(--body);line-height:1.75}
+
+/* footer */
+footer{background:var(--nk);padding:72px 0 0}
+.f-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px;padding-bottom:52px;border-bottom:1px solid rgba(247,244,239,.08)}
+.f-col-h{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,244,239,.35);margin-bottom:16px}
+.f-links{display:flex;flex-direction:column;gap:9px}
+.f-links a{font-size:14px;color:rgba(247,244,239,.6);transition:color .18s}
+.f-links a:hover{color:var(--cr)}
+.f-bottom{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:12px;color:rgba(247,244,239,.3)}
+
+@media(max-width:900px){
+  .w{padding-inline:24px}
+  .nav-in{padding-inline:24px}
+  .nav-links,.nav-cta{display:none}
+  .story-grid{grid-template-columns:1fr}
+  .approach-grid{grid-template-columns:1fr 1fr}
+  .offices-grid{grid-template-columns:1fr}
+  .office-card{border-right:none;border-bottom:1px solid var(--hr)}
+  .office-card:last-child{border-bottom:none}
+  .f-top{grid-template-columns:1fr 1fr;gap:32px}
+  .stats-row{flex-direction:column}
+  .stat{border-right:none;border-bottom:1px solid var(--hr)}
+  .stat:last-child{border-bottom:none}
+}
+@media(max-width:600px){
+  .approach-grid{grid-template-columns:1fr}
+  .f-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav" class="s">
+  <div class="nav-in">
+    <a href="index.html"><img src="public/nvp-logo.jpeg" alt="NVP Associates" class="nav-logo"/></a>
+    <ul class="nav-links">
+      <li><a href="expertise.html">Expertise</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="about.html#approach">Approach</a></li>
+      <li><a href="leadership.html">Leadership</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Consult Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="w">
+    <div class="hero-inner">
+      <div class="eyebrow rv">The Firm</div>
+      <h1 class="hero-h1 rv d1">Built for work that doesn't fit a template.</h1>
+      <p class="hero-sub rv d2">A full-service law firm grounded in New Delhi, practising across India.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="w">
+    <div class="story-grid">
+      <div class="firm-card rv">
+        <div class="firm-card-name">NVP Associates</div>
+        <div class="firm-card-est">Est. 2014 · New Delhi</div>
+        <div class="firm-card-row">
+          <span class="firm-card-label">Registration</span>
+          <span class="firm-card-val">UDYAM-HR-05-0214259</span>
+        </div>
+        <div class="firm-card-row">
+          <span class="firm-card-label">Bar Enrolment</span>
+          <span class="firm-card-val">Bar Council of Delhi</span>
+        </div>
+        <div class="firm-card-row">
+          <span class="firm-card-label">Practice Areas</span>
+          <span class="firm-card-val">12 Practice Areas across Corporate, Litigation &amp; Advisory</span>
+        </div>
+        <div class="firm-card-row">
+          <span class="firm-card-label">Offices</span>
+          <span class="firm-card-val">New Delhi · Gurgaon · Chandigarh</span>
+        </div>
+      </div>
+
+      <div class="story-text rv d1">
+        <p>NVP Associates was founded in 2014 by Vishwadeep Hooda in New Delhi with a singular intention: to build a law firm that prioritises rigour and honesty over volume and appearance. From the outset, the firm chose depth over breadth — taking on fewer matters and handling each one with the precision it deserves.</p>
+
+        <blockquote>"We did not build NVP Associates to be large. We built it to be right."</blockquote>
+
+        <p>Across twelve practice areas — from corporate governance and insolvency to media law and technology regulation — the firm brings the same discipline: understand the problem fully before proposing a solution, structure every answer so it can be executed, and deliver without delay.</p>
+
+        <p>Eleven Indian states, three offices, and over a decade of practice have sharpened the firm's understanding of how law works in practice, not just in principle. That understanding is what clients in Delhi, Gurgaon, Chandigarh, and beyond rely on when the matter cannot afford to be wrong.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="w">
+    <div class="stats-row">
+      <div class="stat rv">
+        <div class="stat-num serif">12</div>
+        <div class="stat-label">Practice Areas</div>
+      </div>
+      <div class="stat rv d1">
+        <div class="stat-num serif">11</div>
+        <div class="stat-label">States</div>
+      </div>
+      <div class="stat rv d2">
+        <div class="stat-num serif">10+</div>
+        <div class="stat-label">Years</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="w">
+    <div class="approach-eyebrow rv">How We Work</div>
+    <h2 class="approach-h rv d1">How we work.</h2>
+    <div class="approach-grid">
+      <div class="approach-col rv">
+        <div class="approach-num">01</div>
+        <div class="approach-title">Listen First</div>
+        <p class="approach-desc">We spend as much time understanding the business context as we do the legal question. The right answer depends on knowing both.</p>
+      </div>
+      <div class="approach-col rv d1">
+        <div class="approach-num">02</div>
+        <div class="approach-title">Structure Precisely</div>
+        <p class="approach-desc">Every brief, agreement, and submission is built from first principles. We do not rely on precedent where precision is required.</p>
+      </div>
+      <div class="approach-col rv d2">
+        <div class="approach-num">03</div>
+        <div class="approach-title">Execute Without Delay</div>
+        <p class="approach-desc">Legal timelines are rarely convenient. We are organised to move quickly when the matter demands it, without sacrificing quality.</p>
+      </div>
+      <div class="approach-col rv d3">
+        <div class="approach-num">04</div>
+        <div class="approach-title">Deliver Clearly</div>
+        <p class="approach-desc">Our advice is written and spoken in plain language. If a client cannot act on it immediately, we have not done our job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFICES -->
+<section class="offices">
+  <div class="w">
+    <h2 class="offices-h rv">Our offices.</h2>
+    <div class="offices-grid">
+      <div class="office-card rv">
+        <div class="office-city">New Delhi</div>
+        <div class="office-name">Principal Office</div>
+        <p class="office-addr">215-F-6, Lower Ground Floor<br>Jangpura Extension<br>New Delhi — 110 014</p>
+      </div>
+      <div class="office-card rv d1">
+        <div class="office-city">Gurgaon</div>
+        <div class="office-name">Gurgaon Office</div>
+        <p class="office-addr">67-68, SSS Block<br>District Court<br>Gurgaon — 122 001</p>
+      </div>
+      <div class="office-card rv d2">
+        <div class="office-city">Chandigarh</div>
+        <div class="office-name">Chandigarh Office</div>
+        <p class="office-addr">D-4/9, Ground Floor<br>The Valley, Panchkula<br>Chandigarh — 134 109</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="w">
+    <div class="f-top">
+      <div class="f-brand">
+        <img src="public/nvp-logo.jpeg" alt="NVP" style="height:38px;mix-blend-mode:multiply"/>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--mu);margin-top:10px">Legal Insight. Lasting Impact.</p>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:4px">
+          <a href="tel:+919999889977" style="font-size:13px;color:var(--mu)">+91 99998 89977</a>
+          <a href="mailto:contactus@nvpassociates.in" style="font-size:13px;color:var(--mu)">contactus@nvpassociates.in</a>
+        </div>
+      </div>
+      <div>
+        <div class="f-col-h">Expertise I–VI</div>
+        <div class="f-links">
+          <a href="expertise.html">Corporate Law</a>
+          <a href="expertise.html">Real Estate &amp; Property</a>
+          <a href="expertise.html">Insolvency &amp; IBC</a>
+          <a href="expertise.html">Banking &amp; Finance</a>
+          <a href="expertise.html">RERA &amp; Arbitration</a>
+          <a href="expertise.html">Dispute Resolution</a>
+        </div>
+      </div>
+      <div>
+        <div class="f-col-h">Expertise VII–XII</div>
+        <div class="f-links">
+          <a href="expertise.html">Media &amp; Entertainment</a>
+          <a href="expertise.html">Sports Law</a>
+          <a href="expertise.html">Tax Advisory</a>
+          <a href="expertise.html">Infrastructure &amp; Energy</a>
+          <a href="expertise.html">Technology &amp; Data Privacy</a>
+          <a href="expertise.html">Due Diligence</a>
+        </div>
+      </div>
+      <div>
+        <div class="f-col-h">The Firm</div>
+        <div class="f-links">
+          <a href="about.html">About</a>
+          <a href="about.html#approach">Approach</a>
+          <a href="leadership.html">Leadership</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>&copy; 2026 NVP Associates. All rights reserved.</span>
+      <span>UDYAM-HR-05-0214259</span>
+    </div>
+  </div>
+</footer>
+<div style="background:var(--nk);padding:16px 0">
+  <div class="w"><p style="font-size:11px;color:rgba(247,244,239,.4);line-height:1.6">As per the Bar Council of India Rules, advocates are not permitted to solicit work or advertise, either directly or indirectly. This website is intended purely for informational purposes and should not be construed as solicitation or advertisement.</p></div>
+</div>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('s', scrollY > 20); }, {passive:true});
+
+const rvEls = document.querySelectorAll('.rv');
+const rvObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); rvObs.unobserve(e.target); }});
+}, {threshold:0.08, rootMargin:'0px 0px -32px 0px'});
+rvEls.forEach(el => {
+  if(el.getBoundingClientRect().top < innerHeight*0.9) el.classList.add('in');
+  else rvObs.observe(el);
+});
+</script>
+</body>
+</html>

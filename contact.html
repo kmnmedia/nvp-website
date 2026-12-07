@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Contact — NVP Associates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cr:#F7F4EF;--nv:#255279;--nk:#0E1A27;
+  --ink:#231F20;--body:#3D3936;--mu:#8A8278;
+  --cu:#8B5E3C;--hr:rgba(35,31,32,0.1);
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+}
+body{font-family:'Jost',sans-serif;background:var(--cr);color:var(--body);font-size:17px;line-height:1.6}
+.serif{font-family:'Cormorant Garamond',serif}
+.w{max-width:1300px;margin:0 auto;padding-inline:80px}
+a{color:inherit;text-decoration:none}
+
+/* Nav */
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,border-color .3s}
+#nav.s{background:rgba(247,244,239,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--hr)}
+.nav-in{max-width:1300px;margin:0 auto;padding-inline:80px;height:72px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{height:34px;width:auto;mix-blend-mode:multiply}
+.nav-links{list-style:none;display:flex;gap:36px}
+.nav-links a{font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);opacity:.7;transition:opacity .2s}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--nv)}
+.nav-links a.active{border-bottom:1.5px solid var(--nv);padding-bottom:1px}
+.nav-cta{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 24px;background:var(--nv);color:#fff;transition:background .2s}
+.nav-cta:hover{background:var(--nk)}
+
+/* Hero */
+.hero{background:var(--nk);padding-top:72px;min-height:280px;display:flex;align-items:center}
+.hero-in{padding-block:60px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cu);margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:'';width:28px;height:1.5px;background:var(--cu)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5.5vw,72px);font-weight:500;color:#F7F4EF;line-height:1.05;letter-spacing:-.02em;margin-bottom:20px}
+.hero p{font-size:16px;color:rgba(247,244,239,.6);max-width:520px;line-height:1.7}
+
+/* Contact section */
+.contact-section{padding:100px 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+
+/* Left col */
+.contact-label{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cu);margin-bottom:24px}
+.contact-primary{margin-bottom:40px}
+.contact-primary a{display:flex;align-items:center;gap:12px;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;color:var(--ink);line-height:1.3;padding:14px 0;border-bottom:1px solid var(--hr);transition:color .2s}
+.contact-primary a:hover{color:var(--nv)}
+.contact-primary a span.type{font-family:'Jost',sans-serif;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);min-width:60px}
+
+.offices{display:flex;flex-direction:column;gap:0}
+.office{padding:22px 0;border-bottom:1px solid var(--hr)}
+.office:first-child{border-top:1px solid var(--hr)}
+.office-city{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--cu);margin-bottom:6px}
+.office-addr{font-size:15px;color:var(--body);line-height:1.6}
+
+/* Right col — Form */
+.form-wrap{background:#fff;padding:48px;border:1px solid var(--hr)}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;color:var(--ink);margin-bottom:36px}
+
+.field{margin-bottom:28px;position:relative}
+.field label{display:block;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cu);margin-bottom:8px}
+.field input,.field select,.field textarea{
+  width:100%;background:transparent;border:none;border-bottom:1.5px solid rgba(35,31,32,0.2);
+  padding:10px 0;font-family:'Jost',sans-serif;font-size:16px;color:var(--ink);outline:none;
+  transition:border-color .2s;appearance:none;-webkit-appearance:none
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--cu)}
+.field select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8278' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:24px}
+.field textarea{resize:vertical;min-height:110px;line-height:1.6}
+.field select option[value=""]{color:var(--mu)}
+
+.btn-submit{width:100%;padding:17px;background:var(--nv);color:#fff;font-family:'Jost',sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s;margin-top:4px}
+.btn-submit:hover{background:var(--nk)}
+.form-disc{font-size:12px;color:var(--mu);margin-top:16px;line-height:1.6;text-align:center}
+
+/* Scroll reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+
+/* Footer */
+footer{background:var(--nk);padding-top:72px;padding-bottom:48px}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(247,244,239,.08)}
+.f-brand{}
+.f-col-h{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-bottom:20px}
+.f-links{display:flex;flex-direction:column;gap:10px}
+.f-links a{font-size:14px;color:rgba(247,244,239,.55);transition:color .2s}
+.f-links a:hover{color:#F7F4EF}
+.f-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;font-size:12px;color:rgba(247,244,239,.3)}
+.notice{background:var(--nk);padding:16px 0;border-top:1px solid rgba(247,244,239,.06)}
+
+@media(max-width:900px){
+  .w{padding-inline:28px}
+  .nav-in{padding-inline:28px}
+  .nav-links{display:none}
+  .contact-grid{grid-template-columns:1fr;gap:52px}
+  .f-top{grid-template-columns:1fr 1fr;gap:32px}
+  .hero h1{font-size:40px}
+  .form-wrap{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav" class="s">
+  <div class="nav-in">
+    <a href="index.html"><img src="public/nvp-logo.jpeg" alt="NVP Associates" class="nav-logo"/></a>
+    <ul class="nav-links">
+      <li><a href="expertise.html">Expertise</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="about.html#approach">Approach</a></li>
+      <li><a href="leadership.html">Leadership</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Consult Now</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="w hero-in">
+    <div class="eyebrow">Get in Touch</div>
+    <h1>Talk to the team.</h1>
+    <p>We respond to every enquiry personally. No intake forms. No call centres.</p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+  <div class="w">
+    <div class="contact-grid">
+
+      <!-- Left: Details -->
+      <div class="rv">
+        <div class="contact-label">Reach Us Directly</div>
+        <div class="contact-primary">
+          <a href="tel:+919999889977"><span class="type">Phone</span> +91 99998 89977</a>
+          <a href="mailto:contactus@nvpassociates.in"><span class="type">Email</span> contactus@nvpassociates.in</a>
+        </div>
+
+        <div class="contact-label">Our Offices</div>
+        <div class="offices">
+          <div class="office">
+            <div class="office-city">New Delhi</div>
+            <div class="office-addr">215-F-6, Lower Ground Floor<br>Jangpura Extension<br>New Delhi 110014</div>
+          </div>
+          <div class="office">
+            <div class="office-city">Gurgaon</div>
+            <div class="office-addr">67-68 SSS Block, Distt. Court<br>Gurgaon 122001, Haryana</div>
+          </div>
+          <div class="office">
+            <div class="office-city">Chandigarh</div>
+            <div class="office-addr">D-4/9, Ground Floor, The Valley<br>Panchkula 134109</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="rv" style="transition-delay:.15s">
+        <div class="form-wrap">
+          <div class="form-title">Send an Enquiry</div>
+          <form action="#" method="post" novalidate>
+
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" required placeholder="Full name"/>
+            </div>
+
+            <div class="field">
+              <label for="org">Organisation <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;color:var(--mu)">(Optional)</span></label>
+              <input type="text" id="org" name="org" placeholder="Company or firm"/>
+            </div>
+
+            <div class="field">
+              <label for="phone">Contact Number</label>
+              <input type="tel" id="phone" name="phone" required placeholder="+91 00000 00000"/>
+            </div>
+
+            <div class="field">
+              <label for="area">Practice Area</label>
+              <select id="area" name="area">
+                <option value="">Select a practice area</option>
+                <option>Corporate Law</option>
+                <option>Real Estate &amp; Property</option>
+                <option>Insolvency &amp; IBC</option>
+                <option>Banking &amp; Finance</option>
+                <option>RERA &amp; Arbitration</option>
+                <option>Dispute Resolution</option>
+                <option>Media &amp; Entertainment</option>
+                <option>Sports Law</option>
+                <option>Tax Advisory</option>
+                <option>Infrastructure &amp; Energy</option>
+                <option>Technology &amp; Data Privacy</option>
+                <option>Due Diligence</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="matter">Brief Matter Description</label>
+              <textarea id="matter" name="matter" required placeholder="Describe your matter briefly…"></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Send Enquiry</button>
+            <p class="form-disc">We respond within one business day. This form does not constitute legal advice.</p>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="w">
+    <div class="f-top">
+      <div class="f-brand">
+        <img src="public/nvp-logo.jpeg" alt="NVP" style="height:38px;mix-blend-mode:multiply"/>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--mu);margin-top:10px">Legal Insight. Lasting Impact.</p>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:4px">
+          <a href="tel:+919999889977" style="font-size:13px;color:var(--mu)">+91 99998 89977</a>
+          <a href="mailto:contactus@nvpassociates.in" style="font-size:13px;color:var(--mu)">contactus@nvpassociates.in</a>
+        </div>
+      </div>
+      <div>
+        <div class="f-col-h">Expertise I–VI</div>
+        <div class="f-links">
+          <a href="expertise.html">Corporate Law</a>
+          <a href="expertise.html">Real Estate &amp; Property</a>
+          <a href="expertise.html">Insolvency &amp; IBC</a>
+          <a href="expertise.html">Banking &amp; Finance</a>
+          <a href="expertise.html">RERA &amp; Arbitration</a>
+          <a href="expertise.html">Dispute Resolution</a>
+        </div>
+      </div>
+      <div>
+        <div class="f-col-h">Expertise VII–XII</div>
+        <div class="f-links">
+          <a href="expertise.html">Media &amp; Entertainment</a>
+          <a href="expertise.html">Sports Law</a>
+          <a href="expertise.html">Tax Advisory</a>
+          <a href="expertise.html">Infrastructure &amp; Energy</a>
+          <a href="expertise.html">Technology &amp; Data Privacy</a>
+          <a href="expertise.html">Due Diligence</a>
+        </div>
+      </div>
+      <div>
+        <div class="f-col-h">The Firm</div>
+        <div class="f-links">
+          <a href="about.html">About</a>
+          <a href="about.html#approach">Approach</a>
+          <a href="leadership.html">Leadership</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>&copy; 2026 NVP Associates. All rights reserved.</span>
+      <span>UDYAM-HR-05-0214259</span>
+    </div>
+  </div>
+</footer>
+<div class="notice">
+  <div class="w">
+    <p style="font-size:11px;color:rgba(247,244,239,.4);line-height:1.6">As per the Bar Council of India Rules, advocates are not permitted to solicit work or advertise, either directly or indirectly. This website is intended purely for informational purposes and should not be construed as solicitation or advertisement.</p>
+  </div>
+</div>
+
+<script>
+// Nav scroll — always .s on inner pages (already applied), still re-apply on scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('s', true); }, {passive:true});
+
+// Scroll reveal
+const rvEls = document.querySelectorAll('.rv');
+const rvObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); rvObs.unobserve(e.target); }});
+}, {threshold:0.08, rootMargin:'0px 0px -32px 0px'});
+rvEls.forEach(el => {
+  if(el.getBoundingClientRect().top < innerHeight*0.9) el.classList.add('in');
+  else rvObs.observe(el);
+});
+</script>
+</body>
+</html>
