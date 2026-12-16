@@ -419,7 +419,7 @@ details.pa[open] .pa-icon{background:var(--nk);border-color:var(--nk);color:var(
 .link-cu:hover{gap:14px}
 
 /* ── APPROACH ─────────────────────────────────────────── */
-.approach{background:var(--nv);padding-block:100px}
+.approach{background:var(--cr);padding-block:100px}
 .approach-top{
   display:grid;grid-template-columns:1fr 1fr;
   column-gap:80px;margin-bottom:72px;align-items:end;
@@ -427,41 +427,41 @@ details.pa[open] .pa-icon{background:var(--nk);border-color:var(--nk);color:var(
 .approach-h{
   font-family:'Cormorant Garamond',serif;
   font-size:clamp(44px,5.5vw,80px);font-weight:600;
-  line-height:1.0;letter-spacing:-0.01em;color:var(--cr);
+  line-height:1.0;letter-spacing:-0.01em;color:var(--ink);
   text-wrap:balance;
 }
-.approach-h em{font-style:italic;color:rgba(247,244,239,.55)}
+.approach-h em{font-style:italic;color:var(--cu)}
 .approach-p{
   font-family:'Jost',sans-serif;
   font-size:17px;font-weight:400;line-height:1.65;
-  color:rgba(247,244,239,0.65);max-width:46ch;
+  color:var(--body);max-width:46ch;
   text-wrap:pretty;
 }
-/* Horizontal step list on navy */
+/* Approach step cells */
 .approach-steps{
   display:grid;grid-template-columns:repeat(4,1fr);
-  gap:1px;background:rgba(247,244,239,0.1);
+  gap:1px;background:var(--hr);
 }
-.step{background:var(--nv);padding:40px 32px 36px}
+.step{background:#fff;padding:40px 32px 36px}
 .step-n{
   font-family:'Cormorant Garamond',serif;
   font-size:72px;font-weight:400;
   line-height:0.85;
-  color:rgba(247,244,239,0.1);
+  color:rgba(35,31,32,0.06);
   margin-bottom:20px;
   font-style:italic;
 }
 .step-title{
   font-family:'Cormorant Garamond',serif;
   font-size:clamp(22px,2.4vw,32px);font-weight:600;
-  line-height:1.1;color:var(--cr);
+  line-height:1.1;color:var(--ink);
   margin-bottom:12px;
 }
-.step-title em{font-style:italic;color:rgba(247,244,239,0.5)}
+.step-title em{font-style:italic;color:var(--cu)}
 .step-desc{
   font-family:'Jost',sans-serif;
   font-size:14px;font-weight:400;line-height:1.65;
-  color:rgba(247,244,239,0.55);
+  color:var(--body);
 }
 .step-mark{width:28px;height:1.5px;background:var(--cu);margin-top:24px}
 
@@ -735,6 +735,30 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 @keyframes trustScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.trust-track{animation:none}}
 
+
+/* ── ABOUT US (V13) ────────────────────────────────────── */
+.au-top{margin-bottom:48px}
+.au-label{font-family:'Jost',sans-serif;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--cu);margin-bottom:16px}
+.au-h{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5vw,70px);font-weight:600;line-height:1.0;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.au-h em{font-style:italic;color:var(--nv)}
+.au-grid{display:grid;grid-template-columns:1fr 380px;gap:60px;align-items:start}
+.au-left{}
+.au-p{font-family:'Jost',sans-serif;font-size:17px;line-height:1.72;color:var(--body);max-width:54ch;text-wrap:pretty;margin-bottom:20px}
+.au-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,24px);font-weight:500;font-style:italic;line-height:1.4;color:var(--nv);border-left:2px solid var(--cu);padding-left:20px;margin:28px 0;max-width:40ch;text-wrap:pretty}
+.au-right{display:flex;flex-direction:column;gap:0}
+.au-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hr);margin-bottom:1px}
+.au-stat{background:var(--cr);padding:28px 24px}
+.au-stat-n{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--nv)}
+.au-stat-l{font-family:'Jost',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);margin-top:5px}
+.au-offices{background:#fff;padding:28px 24px;border:1px solid var(--hr)}
+.au-off-label{font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--cu);margin-bottom:20px}
+.au-off-row{padding:12px 0;border-bottom:1px solid var(--hr)}
+.au-off-row:last-child{border-bottom:none;padding-bottom:0}
+.au-off-name{font-family:'Jost',sans-serif;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.au-off-addr{font-family:'Jost',sans-serif;font-size:12px;line-height:1.55;color:var(--mu)}
+@media(max-width:900px){.au-grid{grid-template-columns:1fr}.au-right{margin-top:0}}
+@media(max-width:600px){.au-stats{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -821,42 +845,51 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 <!-- ABOUT -->
 <section class="about" id="about">
   <div class="w">
-    <div class="about-grid">
-      <div class="about-photo-col rv">
-        <div style="background:var(--nk);padding:48px 40px;position:sticky;top:88px">
-          <div style="font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--cu);margin-bottom:32px">The Firm</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,40px);font-weight:600;line-height:1.05;color:#F7F4EF;margin-bottom:8px">NVP<br>Associates</div>
-          <div style="font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,244,239,.35);margin-bottom:36px">Est. 2014 &middot; New Delhi</div>
-          <div style="border-top:1px solid rgba(247,244,239,.1);padding-top:28px;display:flex;flex-direction:column;gap:20px">
-            <div><div style="font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cu);margin-bottom:6px">Offices</div><div style="font-family:'Jost',sans-serif;font-size:14px;color:rgba(247,244,239,.6);line-height:1.6">New Delhi &middot; Gurgaon &middot; Chandigarh</div></div>
-            <div><div style="font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cu);margin-bottom:6px">Registration</div><div style="font-family:'Jost',sans-serif;font-size:13px;color:rgba(247,244,239,.4)">UDYAM-HR-05-0214259</div></div>
-            <div><div style="font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cu);margin-bottom:6px">Bar Enrolment</div><div style="font-family:'Jost',sans-serif;font-size:13px;color:rgba(247,244,239,.4)">Bar Council of Delhi</div></div>
+    <div class="au-top">
+      <div class="au-label rv">About Us</div>
+      <h2 class="au-h rv d1">Built in Delhi.<br><em>Practiced across India.</em></h2>
+    </div>
+    <div class="au-grid">
+      <div class="au-left rv d1">
+        <p class="au-p">NVP Associates is a full-service corporate law firm founded in New Delhi in 2014 by Vishwadeep Hooda. The firm delivers rigorous legal solutions to multinational corporations, domestic enterprises, and individual clients across all tiers of the Indian judiciary.</p>
+        <p class="au-p">We combine technical expertise with decades of collective experience to provide our clients with the stability and legal foresight required in today's complex regulatory environment. Our mandate: be responsive, be responsible, and always place your interests first.</p>
+        <blockquote class="au-quote rv d2">"We did not build NVP Associates to be large. We built it to be right."</blockquote>
+        <a href="knowledge/profile_NVPASSOCIATES (Final).pdf" target="_blank" class="link-cu rv d3">Download firm profile &nbsp;&#8599;</a>
+      </div>
+      <div class="au-right rv d2">
+        <div class="au-stats">
+          <div class="au-stat">
+            <div class="au-stat-n">2014</div>
+            <div class="au-stat-l">Year Founded</div>
+          </div>
+          <div class="au-stat">
+            <div class="au-stat-n">11</div>
+            <div class="au-stat-l">Indian States</div>
+          </div>
+          <div class="au-stat">
+            <div class="au-stat-n">10+</div>
+            <div class="au-stat-l">Years of Practice</div>
+          </div>
+          <div class="au-stat">
+            <div class="au-stat-n">40K+</div>
+            <div class="au-stat-l">Acres in Title Work</div>
           </div>
         </div>
-      </div>
-      </div>
-      <div class="about-text">
-        <h2 class="about-h rv">About <em>Us.</em></h2>
-        <blockquote class="about-quote rv d1">"We did not build NVP Associates to be large. We built it to be right."</blockquote>
-        <p class="about-p rv d2">NVP Associates was founded in New Delhi in 2014 by Vishwadeep Hooda with a single conviction: that Indian businesses deserved the same quality of legal counsel as multinational firms receive from global practices. The firm now spans twelve practice areas across eleven states.</p>
-        <p class="about-p rv d3">Our mandate is unambiguous. Be responsive. Be responsible. Place your interests before our own. We work in a profession where the difference between acceptable and excellent is not always visible until it matters. We build toward that difference in every brief we receive.</p>
-        <div class="about-stats rv d4">
-          <div class="about-stat">
-            <div class="about-stat-n">12</div>
-            <div class="about-stat-l">Practice Areas</div>
+        <div class="au-offices">
+          <div class="au-off-label">Our Offices</div>
+          <div class="au-off-row">
+            <div class="au-off-name">New Delhi</div>
+            <div class="au-off-addr">215-F-6, Lower Ground Floor, Jangpura Extension, New Delhi 110014</div>
           </div>
-          <div class="about-stat">
-            <div class="about-stat-n">11</div>
-            <div class="about-stat-l">States</div>
+          <div class="au-off-row">
+            <div class="au-off-name">Gurgaon</div>
+            <div class="au-off-addr">67-68 SSS Block, Distt. Court, Gurgaon 122001, Haryana</div>
           </div>
-          <div class="about-stat">
-            <div class="about-stat-n">10+</div>
-            <div class="about-stat-l">Years</div>
+          <div class="au-off-row">
+            <div class="au-off-name">Chandigarh</div>
+            <div class="au-off-addr">D-4/9, Ground Floor, The Valley, Panchkula 134109</div>
           </div>
         </div>
-        <a href="knowledge/profile_NVPASSOCIATES (Final).pdf" target="_blank" class="link-cu rv d4">
-          Download firm profile &nbsp;&#8599;
-        </a>
       </div>
     </div>
   </div>
