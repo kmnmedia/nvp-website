@@ -150,7 +150,7 @@ nav.s{
 }
 .hero-l{
   display:flex;flex-direction:column;justify-content:center;
-  padding:0;
+  padding:0;align-self:center;
 }
 .hero-eyebrow{
   font-family:'Jost',sans-serif;
@@ -624,19 +624,19 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 .hero-stats-bar.in{opacity:1}
 .hstat{flex:1;padding:16px 40px;border-right:1px solid rgba(247,244,239,.08);margin-right:0}
 .hstat:last-child{border-right:none}
-.hstat-n{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,40px)!important;font-weight:600;letter-spacing:-.02em;line-height:1;color:#F7F4EF!important}
+.hstat-n{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1;color:#F7F4EF}
 .hstat-l{font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,244,239,.3);margin-top:4px}
-.hero-cta-card{background:rgba(247,244,239,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:28px 28px;max-height:calc(100dvh - 240px);overflow-y:auto;opacity:0;transform:translateY(20px);transition:opacity .7s .4s var(--ease-out),transform .7s .4s var(--ease-out)}
+.hero-cta-card{background:rgba(247,244,239,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:20px 22px;max-height:calc(100dvh - 200px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--hr) transparent;opacity:0;transform:translateY(20px);transition:opacity .7s .4s var(--ease-out),transform .7s .4s var(--ease-out)}
 .hero-cta-card.in{opacity:1;transform:none}
-.hcard-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.2;color:var(--nk);margin-bottom:4px}
+.hcard-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;line-height:1.2;color:var(--nk);margin-bottom:4px}
 .hcard-sub{font-family:'Jost',sans-serif;font-size:11.5px;color:var(--mu);margin-bottom:24px;letter-spacing:.02em}
-.hcard-field{margin-bottom:14px}
+.hcard-field{margin-bottom:10px}
 .hcard-label{display:block;font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
 .hcard-input{display:block;width:100%;background:transparent;border:none;border-bottom:1.5px solid rgba(35,31,32,.2);font-family:'Jost',sans-serif;font-size:15px;color:var(--ink);padding:8px 0;outline:none;transition:border-color .2s ease}
 .hcard-select{display:block;width:100%;background:transparent;border:none;border-bottom:1.5px solid rgba(35,31,32,.2);font-family:'Jost',sans-serif;font-size:15px;color:var(--ink);padding:8px 20px 8px 0;outline:none;transition:border-color .2s ease;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8278' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;cursor:pointer}
 .hcard-input::placeholder{color:rgba(35,31,32,.3)}
 .hcard-input:focus,.hcard-select:focus{border-bottom-color:var(--nv)}
-.hcard-btn{width:100%;margin-top:14px;font-family:'Jost',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--nk);color:var(--cr);height:48px;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s ease,transform .15s ease;cursor:pointer;border:none}
+.hcard-btn{width:100%;margin-top:10px;font-family:'Jost',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--nk);color:var(--cr);height:48px;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s ease,transform .15s ease;cursor:pointer;border:none}
 .hcard-btn:hover{background:var(--cu)}
 .hcard-disc{font-family:'Jost',sans-serif;font-size:10px;color:rgba(35,31,32,.35);margin-top:12px;line-height:1.6}
 
@@ -744,8 +744,11 @@ footer{scroll-snap-align:start;scroll-snap-stop:normal}
 /* Logo: JPEG with white bg — use text on transparent dark nav */
 .nav-logo-wrap{display:flex;align-items:center;gap:0;flex-shrink:0;text-decoration:none}
 .nav-logo{height:34px;width:auto;mix-blend-mode:multiply;flex-shrink:0;transition:opacity .3s}
-.nav-logo-text{display:none!important}
-/* nav logo: JPEG shown with filter:invert on dark, multiply on cream */
+.nav-logo-text{display:none}
+/* nav logo: text on dark hero, JPEG on scrolled cream nav */
+nav:not(.s) .nav-logo{opacity:0!important;width:0!important;overflow:hidden!important}
+nav:not(.s) .nav-logo-text{display:block}
+nav.s .nav-logo-text{display:none}
 
 </style>
 </head>
