@@ -81,7 +81,6 @@ nav.s{
   justify-content:space-between;
   max-width:1300px;margin:0 auto;padding-inline:80px;
 }
-.nav-logo{height:34px;width:auto;mix-blend-mode:multiply;flex-shrink:0}
 .nav-links{
   display:flex;list-style:none;align-items:center;gap:0;flex:1;
   justify-content:center;
@@ -605,7 +604,7 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hero-bg-img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
 .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(14,26,39,.9) 0%,rgba(14,26,39,.75) 55%,rgba(14,26,39,.5) 100%)}
-.hero-body{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1fr 380px;align-items:start;max-width:1300px;width:100%;margin:0 auto;padding:40px 80px 24px;gap:40px;min-height:0}
+.hero-body{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1fr 380px;align-items:start;max-width:1300px;width:100%;margin:0 auto;padding:40px 80px 24px;gap:40px;min-height:0;overflow:hidden}
 .hero-eyebrow{font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,244,239,.5);display:flex;align-items:center;gap:12px;margin-bottom:16px;opacity:0;transform:translateY(10px);transition:opacity .6s .1s var(--ease-out),transform .6s .1s var(--ease-out)}
 .hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--cu)}
 .hero-eyebrow.in{opacity:1;transform:none}
@@ -621,13 +620,13 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 .btn-lt:active{transform:scale(.97)}
 .btn-outline{font-family:'Jost',sans-serif;font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(247,244,239,.7);border:1px solid rgba(247,244,239,.25);height:48px;padding:0 28px;display:inline-flex;align-items:center;transition:border-color .2s ease,color .2s ease}
 .btn-outline:hover{border-color:var(--cu);color:var(--cr)}
-.hero-stats-bar{position:relative;z-index:2;border-top:1px solid rgba(247,244,239,.1);display:flex;opacity:0;transition:opacity .6s .7s var(--ease-out)}
+.hero-stats-bar{position:relative;z-index:2;border-top:1px solid rgba(247,244,239,.1);display:flex;flex-shrink:0;opacity:0;transition:opacity .6s .7s var(--ease-out)}
 .hero-stats-bar.in{opacity:1}
 .hstat{flex:1;padding:16px 40px;border-right:1px solid rgba(247,244,239,.08);margin-right:0}
 .hstat:last-child{border-right:none}
 .hstat-n{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,40px)!important;font-weight:600;letter-spacing:-.02em;line-height:1;color:#F7F4EF!important}
 .hstat-l{font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,244,239,.3);margin-top:4px}
-.hero-cta-card{background:rgba(247,244,239,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:28px 28px;max-height:calc(100dvh - 72px - 80px);overflow:auto;opacity:0;transform:translateY(20px);transition:opacity .7s .4s var(--ease-out),transform .7s .4s var(--ease-out)}
+.hero-cta-card{background:rgba(247,244,239,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:28px 28px;max-height:calc(100dvh - 240px);overflow-y:auto;opacity:0;transform:translateY(20px);transition:opacity .7s .4s var(--ease-out),transform .7s .4s var(--ease-out)}
 .hero-cta-card.in{opacity:1;transform:none}
 .hcard-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.2;color:var(--nk);margin-bottom:4px}
 .hcard-sub{font-family:'Jost',sans-serif;font-size:11.5px;color:var(--mu);margin-bottom:24px;letter-spacing:.02em}
@@ -745,15 +744,8 @@ footer{scroll-snap-align:start;scroll-snap-stop:normal}
 /* Logo: JPEG with white bg — use text on transparent dark nav */
 .nav-logo-wrap{display:flex;align-items:center;gap:0;flex-shrink:0;text-decoration:none}
 .nav-logo{height:34px;width:auto;mix-blend-mode:multiply;flex-shrink:0;transition:opacity .3s}
-.nav-logo-text{
-  font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;
-  letter-spacing:-0.01em;color:var(--cr);
-  display:none;line-height:1;white-space:nowrap;
-}
-nav:not(.s) .nav-logo{opacity:0;width:0;overflow:hidden;pointer-events:none}
-nav:not(.s) .nav-logo-text{display:block}
-nav.s .nav-logo{opacity:1;width:auto;mix-blend-mode:multiply}
-nav.s .nav-logo-text{display:none}
+.nav-logo-text{display:none!important}
+/* nav logo: JPEG shown with filter:invert on dark, multiply on cream */
 
 </style>
 </head>
