@@ -213,12 +213,6 @@ nav.s{
 .btn-ghost:hover{color:var(--nv)}
 .btn-ghost:hover::after{transform:translateY(3px)}
 
-.hero-stats{
-  display:flex;gap:0;
-  border-top:1px solid var(--hr);padding-top:28px;
-  opacity:0;transition:opacity .6s .6s var(--ease-out);
-}
-.hero-stats.in{opacity:1}
 .hstat{padding-right:36px;border-right:1px solid var(--hr);margin-right:36px}
 .hstat:last-child{border-right:none;margin-right:0}
 .hstat-n{
@@ -234,17 +228,10 @@ nav.s{
 }
 
 /* Hero photo */
-.hero-r{position:relative;overflow:hidden}
-.hero-r img{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:center top;
-}
+
+
 /* Copper-tinted diagonal overlay — editorial, not generic */
-.hero-r::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(to bottom right,rgba(14,26,39,.18) 0%,transparent 60%);
-  pointer-events:none;
-}
+
 
 /* ── MATTERS (representative work — dark panel) ────────── */
 .matters{background:var(--nk);padding-block:clamp(28px,3.5dvh,52px)}
@@ -315,58 +302,11 @@ nav.s{
   font-size:15px;font-weight:400;line-height:1.65;
   color:var(--mu);max-width:44ch;text-wrap:pretty;
 }
-.prac-list{border-top:1px solid var(--hr)}
 
-/* Accordion practice rows */
-details.pa{border-bottom:1px solid var(--hr)}
-details.pa summary{
-  display:grid;grid-template-columns:52px 1fr 32px;
-  align-items:center;min-height:72px;padding-block:12px;
-  cursor:pointer;list-style:none;
-  transition:background .18s ease;
-}
-details.pa summary::-webkit-details-marker{display:none}
-details.pa summary:hover{background:rgba(35,31,32,0.025)}
-details.pa[open] summary{background:rgba(35,31,32,0.03)}
-.pa-num{
-  font-family:'Jost',sans-serif;
-  font-size:10.5px;font-weight:600;letter-spacing:0.14em;
-  text-transform:uppercase;color:var(--cu);
-  align-self:start;padding-top:6px;
-}
-.pa-name{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(22px,2.6vw,36px);font-weight:600;
-  letter-spacing:-0.01em;line-height:1.1;color:var(--ink);
-}
-details.pa[open] .pa-name{color:var(--nv)}
-.pa-icon{
-  width:28px;height:28px;border:1px solid var(--hr);
-  display:flex;align-items:center;justify-content:center;
-  font-size:16px;color:var(--mu);
-  transition:all .22s var(--ease-out);
-  justify-self:end;align-self:center;flex-shrink:0;
-}
-details.pa[open] .pa-icon{background:var(--nk);border-color:var(--nk);color:var(--cr);transform:rotate(45deg)}
-.pa-body{
-  padding:0 52px 28px;
-  display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;
-}
-.pa-desc{
-  font-family:'Jost',sans-serif;
-  font-size:15px;font-weight:400;line-height:1.72;
-  color:var(--body);max-width:52ch;
-  grid-column:1/2;
-}
-.pa-tags{grid-column:2/3;display:flex;flex-wrap:wrap;gap:8px;align-content:start;padding-top:4px}
-.pa-tag{
-  font-family:'Jost',sans-serif;
-  font-size:10px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;
-  color:var(--mu);border:1px solid var(--hr);padding:5px 12px;
-}
+/* accordion CSS removed — using .prac-cards grid */
 
 /* ── ABOUT ────────────────────────────────────────────── */
-.about{background:var(--cr);padding-block:clamp(32px,4dvh,56px);scroll-margin-top:72px}
+.about{background:var(--cr);padding-block:clamp(32px,4dvh,56px)}
 .about-grid{display:grid;grid-template-columns:400px 1fr;column-gap:80px;align-items:start}
 .about-photo{
   width:100%;aspect-ratio:3/4;
@@ -553,7 +493,7 @@ details.pa[open] .pa-icon{background:var(--nk);border-color:var(--nk);color:var(
   display:block;
   font-family:'Jost',sans-serif;font-size:10px;font-weight:600;
   letter-spacing:0.22em;text-transform:uppercase;
-  color:rgba(247,244,239,0.4);margin-bottom:10px;
+  color:rgba(247,244,239,0.65);margin-bottom:10px;
 }
 .f-label span{color:var(--cu)}
 .f-input,.f-ta{
@@ -638,8 +578,7 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 }
 @media(max-width:600px){
   .approach-steps{grid-template-columns:1fr}
-  .hero-stats{flex-wrap:wrap;gap:20px}
-  .hstat{padding-right:0;border-right:none;margin-right:0}
+    .hstat{padding-right:0;border-right:none;margin-right:0}
 }
 
 /* ── REDUCED MOTION ───────────────────────────────────── */
@@ -793,13 +732,7 @@ section{
   scroll-margin-top:72px;
 }
 /* Inner wrapper fills section height so flex children can distribute */
-section>.w{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  width:100%;
-  gap:0;
-}
+section>.w{width:100%}
 /* Hero already handles its own layout — override flex interference */
 section.hero{display:flex;flex-direction:column;justify-content:flex-start}
 /* Trust strip — thin decorative bar, NOT a snap point */
@@ -1197,15 +1130,7 @@ window.addEventListener('scroll', () => { nav.classList.toggle('s', scrollY > 20
 // ── Active nav link
 const sects = document.querySelectorAll('section[id]');
 const nLinks = document.querySelectorAll('.nav-links a');
-new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      nLinks.forEach(a => a.classList.remove('active'));
-      const l = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
-      if(l) l.classList.add('active');
-    }
-  });
-}, {threshold:0.35, rootMargin:'-72px 0px 0px 0px'}).observe(...sects);
+
 
 // ── Mobile nav
 const mob = document.getElementById('navMob');
