@@ -55,6 +55,22 @@ nav{
   height:72px;
   transition:background .4s ease,border-color .4s ease;
 }
+
+/* Nav over dark hero (not scrolled) */
+nav:not(.s) .nav-links a{color:rgba(247,244,239,0.72)}
+nav:not(.s) .nav-links a:hover{color:#fff}
+nav:not(.s) .nav-cta{background:transparent;border:1px solid rgba(247,244,239,0.3);color:rgba(247,244,239,0.9)}
+nav:not(.s) .nav-cta:hover{background:var(--cu);border-color:var(--cu);color:#fff}
+nav:not(.s) .nav-logo{mix-blend-mode:normal;filter:brightness(0) invert(1);opacity:0.75}
+nav:not(.s) .nav-mob span{background:rgba(247,244,239,0.8)}
+/* Scrolled nav restores dark */
+nav.s .nav-links a{color:var(--body)}
+nav.s .nav-links a:hover{color:var(--ink)}
+nav.s .nav-cta{background:var(--nk);border:none;color:var(--cr)}
+nav.s .nav-cta:hover{background:var(--cu)}
+nav.s .nav-logo{mix-blend-mode:multiply;filter:none;opacity:1}
+nav.s .nav-mob span{background:var(--ink)}
+
 nav.s{
   background:rgba(247,244,239,0.95);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
@@ -131,9 +147,7 @@ nav.s{
 
 /* ── HERO ─────────────────────────────────────────────── */
 .hero{
-  display:grid;grid-template-columns:1fr 480px;
-  min-height:100dvh;padding-top:72px;
-  overflow:hidden;
+  height:100dvh;
 }
 .hero-l{
   padding:80px 80px 80px;
@@ -606,7 +620,7 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 }
 @media(max-width:900px){
   .w{padding-inline:24px}
-  .hero{grid-template-columns:1fr}
+  .hero-body{grid-template-columns:1fr}
   .hero-r{order:-1;height:60vw;grid-row:1}
   .hero-r img{position:absolute;inset:0}
   .hero-l{padding:36px 24px 56px}
@@ -642,11 +656,11 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 }
 
 /* ── HERO VIDEO ────────────────────────────────────────── */
-.hero{position:relative;min-height:100dvh;padding-top:72px;display:flex;flex-direction:column;overflow:hidden!important}
+.hero{position:relative;height:100dvh;padding-top:72px;display:flex;flex-direction:column;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hero-bg video{width:100%;height:100%;object-fit:cover;display:block}
 .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(14,26,39,.9) 0%,rgba(14,26,39,.75) 55%,rgba(14,26,39,.5) 100%)}
-.hero-body{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1fr 400px;align-items:center;max-width:1300px;width:100%;margin:0 auto;padding:60px 80px;gap:48px}
+.hero-body{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1fr 400px;align-items:center;max-width:1300px;width:100%;margin:0 auto;padding:60px 80px;gap:48px;min-height:0;overflow:hidden}
 .hero-eyebrow{font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,244,239,.5);display:flex;align-items:center;gap:12px;margin-bottom:24px;opacity:0;transform:translateY(10px);transition:opacity .6s .1s var(--ease-out),transform .6s .1s var(--ease-out)}
 .hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--cu)}
 .hero-eyebrow.in{opacity:1;transform:none}
@@ -794,7 +808,7 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-bg">
-    <video autoplay muted loop playsinline aria-hidden="true" poster="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1920&q=80">
+    <video autoplay muted loop playsinline aria-hidden="true">
       <source src="https://assets.mixkit.co/videos/49845/49845-720.mp4" type="video/mp4"/>
     </video>
   </div>
