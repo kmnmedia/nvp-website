@@ -61,7 +61,7 @@ nav:not(.s) .nav-links a{color:rgba(247,244,239,0.72)}
 nav:not(.s) .nav-links a:hover{color:#fff}
 nav:not(.s) .nav-cta{background:transparent;border:1px solid rgba(247,244,239,0.3);color:rgba(247,244,239,0.9)}
 nav:not(.s) .nav-cta:hover{background:var(--cu);border-color:var(--cu);color:#fff}
-nav:not(.s) .nav-logo{mix-blend-mode:normal;filter:brightness(0) invert(1);opacity:0.75}
+nav:not(.s) .nav-logo{opacity:0;pointer-events:none}
 nav:not(.s) .nav-mob span{background:rgba(247,244,239,0.8)}
 /* Scrolled nav restores dark */
 nav.s .nav-links a{color:var(--body)}
@@ -624,7 +624,7 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 .hero-stats-bar.in{opacity:1}
 .hstat{flex:1;padding:16px 40px;border-right:1px solid rgba(247,244,239,.08);margin-right:0}
 .hstat:last-child{border-right:none}
-.hstat-n{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1;color:#F7F4EF}
+.hstat-n{font-family:'Jost',sans-serif;font-size:clamp(22px,2.6vw,36px);font-weight:300;letter-spacing:-.01em;line-height:1;color:#F7F4EF;font-variant-numeric:lining-nums}
 .hstat-l{font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,244,239,.3);margin-top:4px}
 .hero-cta-card{background:rgba(247,244,239,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:20px 22px;max-height:calc(100dvh - 200px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--hr) transparent;opacity:0;transform:translateY(20px);transition:opacity .7s .4s var(--ease-out),transform .7s .4s var(--ease-out)}
 .hero-cta-card.in{opacity:1;transform:none}
@@ -694,13 +694,13 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 .au-h{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5vw,70px);font-weight:600;line-height:1.0;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
 .au-h em{font-style:italic;color:var(--nv)}
 .au-grid{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:stretch}
-.au-left{display:flex;flex-direction:column;justify-content:space-between}
+.au-left{display:flex;flex-direction:column;justify-content:flex-start;gap:20px}
 .au-p{font-family:'Jost',sans-serif;font-size:16px;line-height:1.65;color:var(--body);max-width:54ch;text-wrap:pretty;margin-bottom:clamp(10px,1.5dvh,16px)}
 .au-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,24px);font-weight:500;font-style:italic;line-height:1.4;color:var(--nv);border-left:2px solid var(--cu);padding-left:20px;margin:28px 0;max-width:40ch;text-wrap:pretty}
 .au-right{display:flex;flex-direction:column;gap:0;height:100%}
 .au-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hr);margin-bottom:1px}
 .au-stat{background:var(--cr);padding:clamp(16px,2dvh,24px) 20px}
-.au-stat-n{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--nv)}
+.au-stat-n{font-family:'Jost',sans-serif;font-size:clamp(24px,3vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1;color:var(--nv);font-variant-numeric:lining-nums}
 .au-stat-l{font-family:'Jost',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);margin-top:5px}
 .au-offices{background:#fff;padding:28px 24px;border:1px solid var(--hr);flex:1;min-height:0}
 .au-off-label{font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--cu);margin-bottom:20px}
