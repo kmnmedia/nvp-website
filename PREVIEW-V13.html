@@ -639,7 +639,34 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 .hcard-label{display:block;font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,244,239,.5);margin-bottom:6px}
 .hcard-input{display:block;width:100%;background:transparent;border:none;border-bottom:1px solid rgba(247,244,239,.22);font-family:'Jost',sans-serif;font-size:15px;color:#F7F4EF;padding:8px 0;outline:none;transition:border-color .2s ease}
 .hcard-select{display:block;width:100%;background:transparent;border:none;border-bottom:1px solid rgba(247,244,239,.22);font-family:'Jost',sans-serif;font-size:15px;color:#F7F4EF;padding:8px 20px 8px 0;outline:none;transition:border-color .2s ease;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(247,244,239,0.5)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;cursor:pointer}
-.hcard-input::placeholder,.hcard-select option{color:rgba(247,244,239,.28)}
+.hcard-input::placeholder{color:rgba(247,244,239,.28)}
+.hcard-select option{color:#101C2C;background:#fff}
+@supports (appearance:base-select){
+  .hcard-select,.hcard-select::picker(select){appearance:base-select}
+  .hcard-select{background-image:none;display:flex;align-items:center;justify-content:space-between;padding-right:0}
+  .hcard-select::picker-icon{content:'';width:7px;height:7px;border-right:1.5px solid rgba(247,244,239,.6);border-bottom:1.5px solid rgba(247,244,239,.6);transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+  .hcard-select:open::picker-icon{transform:rotate(225deg)}
+  .hcard-select::picker(select){
+    margin-top:6px;padding:6px;border:1px solid rgba(247,244,239,.16);
+    background:rgba(14,26,39,.92);backdrop-filter:blur(20px) saturate(1.3);
+    box-shadow:0 20px 48px rgba(0,0,0,.45);max-height:min(320px,50dvh);
+    opacity:0;transform:translateY(-6px);
+    transition:opacity .18s ease,transform .18s ease,overlay .18s allow-discrete,display .18s allow-discrete;
+    scrollbar-width:thin;scrollbar-color:rgba(247,244,239,.25) transparent;
+  }
+  .hcard-select::picker(select):popover-open{opacity:1;transform:none}
+  @starting-style{.hcard-select::picker(select):popover-open{opacity:0;transform:translateY(-6px)}}
+  .hcard-select option{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 12px;font-family:'Jost',sans-serif;font-size:14px;
+    color:rgba(247,244,239,.75);background:transparent;cursor:pointer;
+    transition:background .15s ease,color .15s ease;
+  }
+  .hcard-select option::checkmark{order:1;content:'\2713';color:#C9A46A;font-size:12px}
+  .hcard-select option:hover,.hcard-select option:focus-visible{background:rgba(247,244,239,.1);color:#F7F4EF}
+  .hcard-select option:checked{color:#F7F4EF}
+  .hcard-select option:first-child{color:rgba(247,244,239,.4)}
+}
 .hcard-input:focus,.hcard-select:focus{border-bottom-color:rgba(247,244,239,.7)}
 .hcard-btn{width:100%;margin-top:10px;font-family:'Jost',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--nk);color:var(--cr);height:48px;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s ease,transform .15s ease;cursor:pointer;border:none}
 .hcard-btn:hover{background:var(--cu)}
