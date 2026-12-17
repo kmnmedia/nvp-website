@@ -68,7 +68,7 @@ nav.s .nav-links a{color:var(--body)}
 nav.s .nav-links a:hover{color:var(--ink)}
 nav.s .nav-cta{background:var(--nk);border:none;color:var(--cr)}
 nav.s .nav-cta:hover{background:var(--cu)}
-nav.s .nav-logo{mix-blend-mode:multiply;filter:none;opacity:1}
+nav.s .nav-logo{opacity:1}
 nav.s .nav-mob span{background:var(--ink)}
 nav.s .nav-logo-text{display:none}
 
@@ -747,10 +747,9 @@ footer{scroll-snap-align:start;scroll-snap-stop:normal}
 
 /* Logo: JPEG with white bg — use text on transparent dark nav */
 .nav-logo-wrap{display:flex;align-items:center;gap:0;flex-shrink:0;text-decoration:none}
-.nav-logo{height:34px;width:auto;mix-blend-mode:multiply;flex-shrink:0;transition:opacity .3s}
+.nav-logo{height:34px;width:auto;flex-shrink:0;transition:opacity .3s}
 .nav-logo-text{display:none;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;letter-spacing:-.01em;color:var(--cr);line-height:1;white-space:nowrap}
 /* nav logo: text on dark hero, JPEG on scrolled cream nav */
-nav:not(.s) .nav-logo{opacity:1!important;width:auto!important;overflow:visible!important;mix-blend-mode:screen!important;filter:invert(1) brightness(2)!important}
 nav:not(.s) .nav-logo-text{display:none!important}
 
 </style>
