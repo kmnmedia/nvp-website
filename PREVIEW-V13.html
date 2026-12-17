@@ -62,7 +62,6 @@ nav:not(.s) .nav-links a{color:rgba(247,244,239,0.72)}
 nav:not(.s) .nav-links a:hover{color:#fff}
 nav:not(.s) .nav-cta{background:transparent;border:1px solid rgba(247,244,239,0.3);color:rgba(247,244,239,0.9)}
 nav:not(.s) .nav-cta:hover{background:var(--cu);border-color:var(--cu);color:#fff}
-nav:not(.s) .nav-logo{opacity:0!important;width:0!important;overflow:hidden!important;padding:0!important}
 nav:not(.s) .nav-mob span{background:rgba(247,244,239,0.8)}
 /* Scrolled nav restores dark */
 nav.s .nav-links a{color:var(--body)}
@@ -751,8 +750,8 @@ footer{scroll-snap-align:start;scroll-snap-stop:normal}
 .nav-logo{height:34px;width:auto;mix-blend-mode:multiply;flex-shrink:0;transition:opacity .3s}
 .nav-logo-text{display:none;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;letter-spacing:-.01em;color:var(--cr);line-height:1;white-space:nowrap}
 /* nav logo: text on dark hero, JPEG on scrolled cream nav */
-nav:not(.s) .nav-logo{opacity:0!important;width:0!important;overflow:hidden!important;padding:0!important}
-nav:not(.s) .nav-logo-text{display:block!important}
+nav:not(.s) .nav-logo{opacity:1!important;width:auto!important;overflow:visible!important;mix-blend-mode:screen!important;filter:invert(1) brightness(2)!important}
+nav:not(.s) .nav-logo-text{display:none!important}
 
 </style>
 </head>
