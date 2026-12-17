@@ -77,6 +77,14 @@ nav.s{
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid var(--hr);
 }
+nav.dark{
+  background:rgba(10,18,30,0.92)!important;
+  border-bottom-color:rgba(247,244,239,0.08)!important;
+}
+nav.dark .nav-links a{color:rgba(247,244,239,0.8)}
+nav.dark .nav-links a:hover{color:var(--cr)}
+nav.dark .nav-cta{border-color:rgba(247,244,239,0.3);color:var(--cr)}
+nav.dark .nav-logo-text{color:var(--cr)}
 .nav-in{
   height:72px;display:flex;align-items:center;
   justify-content:space-between;
@@ -726,7 +734,7 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
    FULL-PAGE SCROLL — each section = one viewport height
    ════════════════════════════════════════════════════════ */
 html{
-  scroll-snap-type:y proximity;
+  scroll-snap-type:y mandatory;
   overflow-y:scroll;
   scroll-behavior:smooth;
 }
@@ -745,6 +753,8 @@ section{
 section>.w{width:100%}
 /* Hero already handles its own layout — override flex interference */
 section.hero{display:flex;flex-direction:column;justify-content:space-between;padding-top:72px}
+/* Practice: 12 cards need more than 1 viewport — allow natural height */
+section.practice{height:auto;min-height:100dvh;justify-content:flex-start;padding-top:clamp(28px,3dvh,48px)}
 /* Trust strip — thin decorative bar, NOT a snap point */
 .trust{height:auto!important;scroll-snap-align:none!important}
 /* Footer + notice — auto height, snap at start */
@@ -1134,6 +1144,20 @@ nav:not(.s) .nav-logo-text{display:none!important}
 // ── NAV scroll
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => { nav.classList.toggle('s', scrollY > 20); }, {passive:true});
+
+// ── Nav dark mode on dark sections (matters, contact)
+function updateNavDark(){
+  const darkIds=['matters','contact'];
+  const mid=scrollY+36;
+  const inDark=darkIds.some(id=>{
+    const el=document.getElementById(id);
+    if(!el)return false;
+    return mid>=el.offsetTop && mid<el.offsetTop+el.offsetHeight;
+  });
+  nav.classList.toggle('dark',inDark);
+}
+window.addEventListener('scroll',updateNavDark,{passive:true});
+updateNavDark();
 
 // ── Active nav link
 const sects = document.querySelectorAll('section[id]');
