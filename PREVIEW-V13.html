@@ -297,8 +297,8 @@ nav.dark .nav-logo-text{color:var(--cr)}
 .sect-h{
   font-family:'Cormorant Garamond',serif;
   font-size:clamp(44px,5.5vw,80px);font-weight:600;
-  line-height:1.0;letter-spacing:-0.015em;color:var(--ink);
-  text-wrap:balance;
+  line-height:1.08;letter-spacing:-0.015em;color:var(--ink);
+  text-wrap:balance;margin-bottom:10px;
 }
 .sect-h em{font-style:italic;color:var(--cu)}
 .prac-head{display:block;margin-bottom:clamp(16px,2dvh,28px)}
@@ -605,7 +605,7 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 }
 
 /* ── HERO VIDEO ────────────────────────────────────────── */
-.hero{position:relative;height:100dvh;padding-top:72px;display:flex;flex-direction:column;overflow:hidden}
+.hero{position:relative;min-height:100dvh;padding-top:72px;display:flex;flex-direction:column;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hero-bg-img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
 .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(14,26,39,.9) 0%,rgba(14,26,39,.75) 55%,rgba(14,26,39,.5) 100%)}
@@ -631,7 +631,7 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 .hstat:last-child{border-right:none}
 .hstat-n{font-family:'Jost',sans-serif;font-size:clamp(22px,2.6vw,36px);font-weight:300;letter-spacing:-.01em;line-height:1;color:#F7F4EF;font-variant-numeric:lining-nums}
 .hstat-l{font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,244,239,.3);margin-top:4px}
-.hero-cta-card{background:rgba(247,244,239,.10);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(247,244,239,.18);padding:24px 26px;max-height:calc(100dvh - 200px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(247,244,239,.2) transparent;max-width:380px;opacity:0;transform:translateY(20px);transition:opacity .7s .4s var(--ease-out),transform .7s .4s var(--ease-out)}
+.hero-cta-card{background:rgba(247,244,239,.10);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(247,244,239,.18);padding:24px 26px;max-width:380px;opacity:0;transform:translateY(20px);transition:opacity .7s .4s var(--ease-out),transform .7s .4s var(--ease-out)}
 .hero-cta-card.in{opacity:1;transform:none}
 .hcard-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;line-height:1.2;color:#F7F4EF;margin-bottom:4px}
 .hcard-sub{font-family:'Jost',sans-serif;font-size:11.5px;color:rgba(247,244,239,.55);margin-bottom:24px;letter-spacing:.02em}
@@ -715,7 +715,7 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 .au-left{display:flex;flex-direction:column;justify-content:flex-start;gap:20px}
 .au-p{font-family:'Jost',sans-serif;font-size:16px;line-height:1.65;color:var(--body);max-width:54ch;text-wrap:pretty;margin-bottom:clamp(10px,1.5dvh,16px)}
 .au-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,24px);font-weight:500;font-style:italic;line-height:1.4;color:var(--nv);border-left:2px solid var(--cu);padding-left:20px;margin:28px 0;max-width:40ch;text-wrap:pretty}
-.au-right{display:flex;flex-direction:column;gap:0;max-height:calc(100dvh - 180px);overflow:hidden}
+.au-right{display:flex;flex-direction:column;gap:0}
 .au-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hr);margin-bottom:1px}
 .au-stat{background:var(--cr);padding:clamp(16px,2dvh,24px) 20px}
 .au-stat-n{font-family:'Jost',sans-serif;font-size:clamp(24px,3vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1;color:var(--nv);font-variant-numeric:lining-nums}
@@ -734,15 +734,15 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
    FULL-PAGE SCROLL — each section = one viewport height
    ════════════════════════════════════════════════════════ */
 html{
-  scroll-snap-type:y mandatory;
+  scroll-snap-type:y proximity;
   overflow-y:scroll;
   scroll-behavior:smooth;
 }
 /* Every <section> snaps and fills exactly one viewport */
 section{
-  height:100dvh;
+  min-height:100dvh;
   scroll-snap-align:start;
-  overflow:hidden;
+  overflow:visible;
   display:flex;
   flex-direction:column;
   justify-content:center;
@@ -754,7 +754,7 @@ section>.w{width:100%}
 /* Hero already handles its own layout — override flex interference */
 section.hero{display:flex;flex-direction:column;justify-content:space-between;padding-top:72px}
 /* Practice: 12 cards need more than 1 viewport — allow natural height */
-section.practice{height:auto;min-height:100dvh;justify-content:flex-start;padding-top:clamp(28px,3dvh,48px)}
+section:not(.hero){padding-top:max(96px,9dvh);padding-bottom:clamp(32px,5dvh,56px)}
 /* Trust strip — thin decorative bar, NOT a snap point */
 .trust{height:auto!important;scroll-snap-align:none!important}
 /* Footer + notice — auto height, snap at start */
