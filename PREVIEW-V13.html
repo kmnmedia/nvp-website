@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="format-detection" content="telephone=no,address=no,date=no,email=no">
 <title>NVP Associates — Advocates &amp; Legal Consultants</title>
 <meta name="description" content="NVP Associates advises corporations, promoters and individuals across 12 practice areas and 11 Indian states. New Delhi based full-service law firm."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -25,7 +26,7 @@
 
 /* ── RESET ───────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{font-size:16px;scroll-behavior:smooth}
+html{font-size:16px;scroll-behavior:smooth;scroll-padding-top:72px}
 body{
   font-family:'Jost',sans-serif;
   background:var(--cr);color:var(--ink);
@@ -513,8 +514,9 @@ nav.s{
   font-family:'Jost',sans-serif;font-size:11.5px;font-weight:600;
   letter-spacing:0.12em;text-transform:uppercase;
   background:var(--cr);color:var(--nk);
-  height:52px;padding:0 40px;display:inline-flex;align-items:center;gap:10px;
-  transition:background .2s ease,color .2s ease,transform .15s ease;
+  height:52px;width:auto;padding:0 48px;
+  border:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;
+  transition:background .2s,color .2s;
 }
 .f-submit:hover{background:var(--cu);color:var(--cr)}
 .f-submit:active{transform:scale(0.97)}
@@ -527,6 +529,7 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 }
 .f-brand{}
 .f-logo{height:30px;width:auto;display:block;margin-bottom:12px}
+.f-logo-text{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--cr);display:block;margin-bottom:12px;line-height:1}
 .f-tagline{font-family:'Jost',sans-serif;font-size:12px;line-height:1.65;color:rgba(247,244,239,0.3);max-width:16ch;margin-bottom:14px}
 .fc-links{display:flex;flex-direction:column;gap:4px}
 .fc-links a{font-family:'Jost',sans-serif;font-size:13px;color:rgba(247,244,239,0.45);transition:color .15s ease}
@@ -605,7 +608,7 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hero-bg-img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
 .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(14,26,39,.9) 0%,rgba(14,26,39,.75) 55%,rgba(14,26,39,.5) 100%)}
-.hero-body{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1fr 360px;align-items:center;max-width:1280px;width:100%;margin:0 auto;padding:32px 60px 24px;gap:48px;min-height:0;overflow:hidden}
+.hero-body{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1fr 360px;align-items:start;align-content:center;max-width:1280px;width:100%;margin:0 auto;padding:32px 60px 24px;gap:48px;min-height:0;overflow:hidden}
 .hero-eyebrow{font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,244,239,.5);display:flex;align-items:center;gap:12px;margin-bottom:16px;opacity:0;transform:translateY(10px);transition:opacity .6s .1s var(--ease-out),transform .6s .1s var(--ease-out)}
 .hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--cu)}
 .hero-eyebrow.in{opacity:1;transform:none}
@@ -694,11 +697,11 @@ footer{background:var(--nk);border-top:1px solid rgba(247,244,239,0.07);padding-
 .au-label{font-family:'Jost',sans-serif;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--cu);margin-bottom:16px}
 .au-h{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5vw,70px);font-weight:600;line-height:1.0;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
 .au-h em{font-style:italic;color:var(--nv)}
-.au-grid{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:stretch}
+.au-grid{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:start}
 .au-left{display:flex;flex-direction:column;justify-content:flex-start;gap:20px}
 .au-p{font-family:'Jost',sans-serif;font-size:16px;line-height:1.65;color:var(--body);max-width:54ch;text-wrap:pretty;margin-bottom:clamp(10px,1.5dvh,16px)}
 .au-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,24px);font-weight:500;font-style:italic;line-height:1.4;color:var(--nv);border-left:2px solid var(--cu);padding-left:20px;margin:28px 0;max-width:40ch;text-wrap:pretty}
-.au-right{display:flex;flex-direction:column;gap:0;height:100%}
+.au-right{display:flex;flex-direction:column;gap:0;max-height:calc(100dvh - 180px);overflow:hidden}
 .au-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hr);margin-bottom:1px}
 .au-stat{background:var(--cr);padding:clamp(16px,2dvh,24px) 20px}
 .au-stat-n{font-family:'Jost',sans-serif;font-size:clamp(24px,3vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1;color:var(--nv);font-variant-numeric:lining-nums}
@@ -725,6 +728,7 @@ html{
 section{
   min-height:100dvh;
   scroll-snap-align:start;
+  overflow:hidden;
   display:flex;
   flex-direction:column;
   justify-content:center;
@@ -823,7 +827,7 @@ nav:not(.s) .nav-logo-text{display:block!important}
     </div>
   </div>
   <div class="hero-stats-bar" id="hStat">
-    <div class="hstat"><div class="hstat-n">12</div><div class="hstat-l">Practice Areas</div></div>
+    <div class="hstat"><div class="hstat-n" style="font-size:clamp(13px,1.4vw,18px);font-weight:600;letter-spacing:.04em;line-height:1.2">Standard</div><div class="hstat-l">Practices</div></div>
     <div class="hstat"><div class="hstat-n">11</div><div class="hstat-l">Indian States</div></div>
     <div class="hstat"><div class="hstat-n">10+</div><div class="hstat-l">Years in Practice</div></div>
     <div class="hstat"><div class="hstat-n">40K+</div><div class="hstat-l">Acres in Title Work</div></div>
@@ -1065,7 +1069,7 @@ nav:not(.s) .nav-logo-text{display:block!important}
   <div class="w">
     <div class="f-top">
       <div class="f-brand">
-        <img src="public/nvp-logo.jpeg" alt="NVP Associates" class="f-logo"/>
+        <span class="f-logo-text">NVP Associates</span>
         <p class="f-tagline">Legal Insight. Lasting Impact.</p>
         <div class="fc-links">
           <a href="tel:+919999889977">+91 99998 89977</a>
